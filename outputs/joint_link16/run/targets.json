@@ -1,0 +1,87 @@
+{
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "targets": [
+    {
+      "hero": "spider_man",
+      "seed": 42,
+      "steps": 20,
+      "guidance_scale": 5.0,
+      "prompt": "A centered front-facing portrait of Spider-Man, his red webbed mask and two large white eyes filling the frame against a charcoal background.",
+      "negative_prompt": "",
+      "png": "targets/spider_man.png",
+      "png_sha256": "197cb30b6b3dc5ad0d3d5b1a814070baf25e900bed07d04b68e036c6a0a30c7d",
+      "latent_sha256": "9d8f6e8ce2d706b06cdd5c93eefac7ae8b2a48e22858b90fbdea51780ab8e477",
+      "matches_recorded_latent": true,
+      "selection": {
+        "candidates": 1,
+        "rule": "single draw, no selection"
+      }
+    },
+    {
+      "hero": "iron_man",
+      "seed": 9413003,
+      "steps": 24,
+      "guidance_scale": 5.0,
+      "prompt": "Iron Man in three-quarter view, helmet and massive red armored shoulders filling the frame, burgundy faceplate with a hint of aged copper, icy white eyes and blue steel reflections in a dark city alley.",
+      "negative_prompt": "broad bright yellow faceplate, golden yellow lighting, white studio backdrop, unmasked human, distant figure, words",
+      "png": "targets/iron_man.png",
+      "png_sha256": "7fab9619125ca68962c867f1f410cff9c27f5a212fd538ad8fd2a86a1cb283d8",
+      "latent_sha256": "003c5fd497483f158cd4edd6ec4654ad1a14359e9f4de4f14aacbf3d2bf4df7e",
+      "matches_recorded_latent": true,
+      "selection": {
+        "candidates": 10,
+        "rule": "4 earlier draws (seeds 9108200-9108203) were superseded; then 6 draws (seeds 9413000-9413005, 3 prompts x 2) ranked by an automatic palette/link colour cost, lowest cost kept"
+      }
+    },
+    {
+      "hero": "captain_america",
+      "seed": 9108212,
+      "steps": 24,
+      "guidance_scale": 5.0,
+      "prompt": "A centered close portrait of Captain America wearing his dark blue A helmet, his face in warm copper light with a broad crimson shield and charcoal steel background.",
+      "negative_prompt": "",
+      "png": "targets/captain_america.png",
+      "png_sha256": "bc1a9bb9f4f3cc87cc423578923082e00c3814cb8165ceddcecf08bfa2732b5d",
+      "latent_sha256": "af169146b9107e84afe211bffd13d0b2de931bcf84e62054fbbebce81dfeec25",
+      "matches_recorded_latent": true,
+      "selection": {
+        "candidates": 4,
+        "rule": "4 draws (seeds 9108210-9108213, 2 prompts x 2) ranked by an automatic palette/link colour cost, lowest cost kept"
+      }
+    },
+    {
+      "hero": "hulk",
+      "seed": 9363100,
+      "steps": 24,
+      "guidance_scale": 5.0,
+      "prompt": "A close cinematic head-and-shoulders portrait of Marvel's Incredible Hulk, a massive olive-green face, short black hair and a furrowed brow, copper rim light on his cheek, a dark storm-blue steelworks with warm red furnace reflections behind him.",
+      "negative_prompt": "white studio background, isolated cutout, distant figure",
+      "png": "targets/hulk.png",
+      "png_sha256": "df9571c3e71590d34edaa7ddf62dd6a856d8a56ff57886e2fd8d73b79ff9a951",
+      "latent_sha256": "0464c0b1015c91ca0ae798eaa4a3877c0dafee99ccb4b0871c9e602691216968",
+      "matches_recorded_latent": true,
+      "selection": {
+        "candidates": 4,
+        "rule": "4 draws (seeds 9363100-9363103) ranked by an automatic colour cost, lowest cost kept"
+      }
+    },
+    {
+      "hero": "thor",
+      "seed": 9253101,
+      "steps": 24,
+      "guidance_scale": 5.0,
+      "prompt": "Thor, the Marvel god of thunder, a close cinematic portrait of a battle-worn blond bearded warrior with long golden hair and a deep crimson cape over dark silver Asgardian armor, Mjolnir beside his shoulder, storm-blue stone arches and warm copper rim light.",
+      "negative_prompt": "white studio background, isolated cutout, distant figure",
+      "png": "targets/thor.png",
+      "png_sha256": "c0de956cdc1d4a0bfaf78c41a1bce3395728f6caba5418d94a6cda31c6b0a614",
+      "latent_sha256": "fddeda16ceb4279a3815cdb0ad0b30779bbd1691a3679c88c96430b8ae25877b",
+      "matches_recorded_latent": true,
+      "selection": {
+        "candidates": 4,
+        "rule": "4 draws (seeds 9253100-9253103) ranked by an automatic colour cost, lowest cost kept"
+      }
+    }
+  ],
+  "target_samples_drawn": 23
+}

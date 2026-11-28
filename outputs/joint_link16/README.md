@@ -1,0 +1,67 @@
+# Joint link sampling for the five-hero outward loop
+
+This experiment rebuilds the `outward_captain_hulk_thor16` loop (Spider-Man → Iron Man → Captain America → Hulk → Thor → Spider-Man, 16 × 16 cells per board, 1,024 px per cell) in a single self-contained run. It changes how the link cell is made. In the earlier model the link cell of board j was filled after generation with a reduced RGB copy of board j-1. Here SDXL generates the link cell together with every other tile. During sampling it is synchronised with board j-1.
+
+## Reproduce from an empty directory
+
+From the repository root, with the `creativegen` environment active, the official SDXL base checkpoint cached, and FFmpeg with libx264 on `PATH` (or `IMAGEIO_FFMPEG_EXE` set, e.g. from `pip install imageio-ffmpeg`):
+
+```bash
+bash outputs/joint_link16/run.sh outputs/joint_link16/run
+```
+
+| Stage | Script | Time on one 20 GiB A100 slice | Peak GPU |
+|---|---|---|---|
+| 1. Targets | `targets.py` | 1 min | — |
+| 2. Joint sampling (resumable after every update) | `generate.py` | 51 min | 17 GiB reserved |
+| 3. Boards, metrics, MP4 | `render.py` | 12 min | VAE only |
+| 4. Checks | `verify.py` | seconds | — |
+
+Nothing is read from any other experiment directory. The code depends only on [`sdxl/`](../../sdxl) and `stabilityai/stable-diffusion-xl-base-1.0` at revision `462165984030d82259a11f4367a4eed129e94a7b` ([pipeline.json](pipeline.json)). Every prompt, seed and schedule is in [recipe.py](recipe.py).
+
+## Inputs and selection (write-up items)
+
+- **Targets.** There are five SDXL text-to-image portraits (1,024 px, CFG 5, η = 0). Each seed is fixed in `recipe.py`. `targets.py` regenerates them and checks each latent against the SHA-256 recorded when the portrait was first drawn. All five matched bit for bit. Over the project, 23 target candidates were drawn for these five roles. An automatic colour cost picked each kept seed, and `targets.json` gives the per-hero counts and rules.
+- **Tiles.** Every cell is a single draw with no selection: 1,275 ordinary tiles, 5 link tiles and 5 control link tiles. Seeds are `9600000 + 1000·board + cell` and `9609000 + board`.
+- **Link placement.** Placement is computed from the two targets alone, before sampling (`recipe.link_costs`: 45 % border colour, 55 % pattern fit).
+- **No manual editing.** All outputs come from the scripts.
+
+## Method
+
+1. Every board's cells start from the bicubically upscaled target latent, low-passed, noised to t = 836 and denoised in 12 DDIM updates. This is the same tile sampler as `outward_captain_hulk_thor16`, including its late low-frequency target guidance.
+2. **Joint link cell.** The link tile of board j starts from the noised target latent of board j-1 and uses that target's prompt. All 1,280 tiles advance through each timestep together. After each update, every board's current clean predictions x̂₀ are decoded at reduced size (4× or 2× average pooled latents) into a 1,024 px preview of the whole board, which the SDXL VAE encodes. The link tile's x̂₀ is then pulled toward the preview of its child board: fully in the 16 × 16-cell low frequencies, and with a weight rising from 0 to 0.9 in the details. It is then re-noised with its own predicted noise (Tweedie synchronisation, as in SyncTweedies and the multi-scale blending of Generative Powers of Ten). The preview of the child includes the child's own link tile, so the five links form a cycle that is resolved jointly. The final update is left unsynchronised, so the last details of the link tile are SDXL's own.
+3. **Control.** A control arm samples the same link tiles with the same seeds, starts and prompts, but without synchronisation.
+4. **Rendering.** No board is pasted into another. Each still shows the generated tiles only. While the camera pulls back from board j-1 to board j, board j-1 is drawn over the link cell and faded out while it shrinks from 66 % to 12.5 % of the frame width. The first frame of each leg equals the previous hold and the last frame equals the next hold exactly (checked).
+
+## Results
+
+`render.json` holds all metrics. MAE is the mean absolute 8-bit RGB difference between the link tile and the child board's 1,024 px overview.
+
+| Link (parent ← child) | joint 64 px | control 64 px | joint 256 px | control 256 px | seam joint / paste / ordinary median |
+|---|---|---|---|---|---|
+| Spider-Man ← Thor | **10.4** | 31.6 | **13.2** | 38.1 | 40.0 / 35.1 / 33.5 |
+| Iron Man ← Spider-Man | **12.4** | 25.2 | **14.8** | 33.7 | 28.1 / 26.7 / 30.7 |
+| Captain America ← Iron Man | **9.4** | 32.3 | **11.9** | 39.5 | 36.1 / 35.8 / 27.5 |
+| Hulk ← Captain America | **9.3** | 26.9 | **11.8** | 34.2 | 40.3 / 39.4 / 28.5 |
+| Thor ← Hulk | **10.0** | 26.2 | **11.9** | 31.3 | 35.6 / 34.5 / 33.5 |
+
+Synchronisation brings the generated link tile 2.5–3.5 times closer to its child board than independent sampling. Its border with the neighbouring cells stays within 1.5 units of the pasted copy (seam = mean RGB step across the cell edge at overview scale; the paste column is computed on the same boards for comparison only). During sampling the latent gap between link and child preview fell from 0.85–1.02 to 0.13–0.14 (`generation.json`, `log`). [link_comparison.jpg](run/link_comparison.jpg) shows the child, the control, the joint tile and both parent contexts. The film is `run/joint_link_zoom_out.mp4` (1,024 px, 30 fps, 50 s loop).
+
+Known limits: at full 1,024 px the joint tile is softer than the child overview and its thumbnails drift by a few pixels, which shows as mild ghosting early in the fade. The rainbow flare artefacts of the shared tile sampler are unchanged by this experiment.
+
+## Differences from `outward_captain_hulk_thor16`
+
+- All five boards are regenerated by one sampler in one run, so the boards no longer mix tiles from different earlier generators. Their tiles differ from the earlier boards.
+- Tile prompts follow one uniform rule for all boards (pose by `(row + 2·col) mod 3`, light word from the target cell, set and scene negative in flat cells).
+- Link positions are recomputed from the targets.
+- The output is an MP4. The palette-limited GIF is not produced.
+
+## References
+
+- Podell et al., *SDXL*, ICLR 2024; checkpoint `stabilityai/stable-diffusion-xl-base-1.0`.
+- Song et al., *Denoising Diffusion Implicit Models*, ICLR 2021.
+- Meng et al., *SDEdit*, ICLR 2022 (noising a guide latent before denoising).
+- PhotoQuilt, arXiv:2606.30968, <https://github.com/KooroshRH/PhotoQuilt> (base code).
+- Kim et al., *SyncTweedies*, NeurIPS 2024 (synchronising Tweedie estimates across views).
+- Wang et al., *Generative Powers of Ten*, CVPR 2024 (multi-scale zoom consistency).
+- Coding assistance: Claude Code. Disclose in the write-up as AI assistance for code.
