@@ -65,7 +65,7 @@ def synchronise(x0, y, low, full):
 
 
 @torch.inference_mode()
-def main(out):
+def main(out, record_board=None):
     _configure_determinism(True)
     torch.manual_seed(0)
     targets = R.read_json(out / "targets.json")["targets"]
@@ -120,6 +120,7 @@ def main(out):
                     seed = R.LINK_SEED + j
                     eps = torch.randn(child.shape, dtype=child.dtype, generator=torch.Generator().manual_seed(seed)).cuda()
                     entries.append(Entry(j, i, kind, ("link", j), seed, pipe.scheduler.add_noise(child, eps, t0)))
+                    entries[-1].base, entries[-1].eps = child, eps
                 continue
             flat, _ = specs[j, i]
             ref = R.cell(images[j], i)
@@ -135,6 +136,7 @@ def main(out):
             eps = torch.randn(clean.shape, dtype=clean.dtype, generator=torch.Generator().manual_seed(seed)).cuda()
             entries.append(Entry(j, i, "tile", specs[j, i], seed, pipe.scheduler.add_noise(base.to(clean.dtype), eps, t0),
                                  clean, mask, flat))
+            entries[-1].base, entries[-1].eps = base.to(clean.dtype), eps
     ordinary = [e for e in entries if e.kind == "tile"]
     links = {e.board: e for e in entries if e.kind == "link"}
     controls = [e for e in entries if e.kind == "control"]
@@ -150,11 +152,24 @@ def main(out):
             e.z = state[f"{e.kind}_{e.board}_{e.index}"].cuda()
         print("resumed after update", start, flush=True)
 
+    # Optional record of one board for visualisation: start, then x_t and x0 at every update.
+    recorded = [e for e in entries if e.board == record_board and e.kind != "control"]
+    if recorded:
+        assert start == 0, "recording needs a fresh run"
+        rec_dir = out / f"record_board_{record_board}"
+        rec_dir.mkdir(exist_ok=True)
+        save_file({**{f"base_{e.index:03d}": e.base.cpu().contiguous() for e in recorded},
+                   **{f"eps_{e.index:03d}": e.eps.cpu().contiguous() for e in recorded}}, str(rec_dir / "start.safetensors"))
+    for e in entries:
+        e.base = e.eps = None
+
     log, began = [], time.time()
     for k in range(start, R.STEPS):
         t = tail.times[k]
         alpha, previous = tail.alphas[int(t)]
         scale = R.CFG_EARLY if k < R.CFG_SWITCH else R.CFG_LATE
+
+        snapshot = {f"z_{e.index:03d}": e.z.cpu().contiguous() for e in recorded}
 
         def predict(e):
             u, v = pipe.unet(torch.cat([e.z, e.z]), t, **conditions[e.key], return_dict=False)[0].chunk(2)
@@ -189,11 +204,16 @@ def main(out):
                 y = previews[j - 1 if j else 4]
                 gaps.append(float((y - e.x0.float()).abs().mean()))
                 x0 = synchronise(e.x0, y, R.SYNC_LOW[k], R.SYNC_FULL[k])
+                if j == record_board:
+                    snapshot["synced_link_x0"] = x0.half().cpu().contiguous()
                 e.z = (previous ** .5 * x0 + (1 - previous) ** .5 * link_eps[j]).to(e.z.dtype)
             record.update(preview_pool=pool, latent_gap_before_sync=gaps)
         else:
             for j, e in links.items():
                 e.z = (previous ** .5 * e.x0.float() + (1 - previous) ** .5 * link_eps[j]).to(e.z.dtype)
+        if recorded:
+            snapshot.update({f"x0_{e.index:03d}": e.x0.cpu().contiguous() for e in recorded})
+            save_file(snapshot, str(rec_dir / f"update_{k + 1:02d}.safetensors"))
         record["seconds"] = time.time() - began
         log.append(record)
         print(record, flush=True)
@@ -225,4 +245,6 @@ def main(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
-    main(parser.parse_args().out)
+    parser.add_argument("--record-board", type=int, default=None, help="save every update of this board (0-4)")
+    args = parser.parse_args()
+    main(args.out, args.record_board)

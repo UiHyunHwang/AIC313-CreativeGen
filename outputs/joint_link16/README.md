@@ -65,3 +65,16 @@ Known limits: at full 1,024 px the joint tile is softer than the child overview 
 - Kim et al., *SyncTweedies*, NeurIPS 2024 (synchronising Tweedie estimates across views).
 - Wang et al., *Generative Powers of Ten*, CVPR 2024 (multi-scale zoom consistency).
 - Coding assistance: Claude Code. Disclose in the write-up as AI assistance for code.
+
+## Process video (Thor board, Hulk tiles)
+
+`thor_from_hulk_denoising.mp4` (1920×1080, 30 fps, 32 s) shows how the Thor board is sampled: the Thor target, the tiled latent canvas, forward noising of the whole canvas to t = 836, the 12 per-tile DDIM updates with Hulk prompts (x_t, decoded x̂0 and a 3×3 close-up around the link cell), and the result. Every panel shows recorded sampler states. Frames between two updates are cross-fades, and the caption says so. Noisy latents are shown with a linear latent-to-RGB map fitted to the finished board. Clean predictions are VAE-decoded from 2× pooled latents.
+
+```bash
+export PYTHONPATH=. HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+mkdir -p outputs/joint_link16/replay && cp -r outputs/joint_link16/run/targets* outputs/joint_link16/replay/
+python -m outputs.joint_link16.generate  outputs/joint_link16/replay --record-board 4   # ~52 min, records board 4
+python -m outputs.joint_link16.visualize outputs/joint_link16/replay --board 4          # ~10 min
+```
+
+The recorded replay reproduced all five board files of `run/` byte for byte.
