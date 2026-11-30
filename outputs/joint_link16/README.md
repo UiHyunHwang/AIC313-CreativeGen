@@ -83,7 +83,7 @@ Five full runs were made on the way. Each changed one thing. Their outputs were 
 
 | Run | Change | Main finding |
 |---|---|---|
-| `run` | Joint link sampling on the five targets of `outward_captain_hulk_thor16` | Link vs child at 64 px 9–12 (control 25–32); no pasting needed |
+| `run` | Joint link sampling on the five targets of `outward_captain_hulk_thor16` (earlier experiment, removed from the tree; in git history at `d3efa5a`) | Link vs child at 64 px 9–12 (control 25–32); no pasting needed |
 | `run_v2` | New targets from 30 pre-registered seeds, chosen by the joint score | Better link costs; Thor readability only 0.49 |
 | `run_v3` | One tile prompt per hero instead of pose / light / background rules | Far-view MAE at 64 px lower on all five boards; plain-grey backgrounds |
 | `run_v4` | Spider-Man target with a night-skyline background | Spider-Man far-view MAE at 16 px 8.0 → 4.9; ordinary tiles of the other four boards byte-identical to `run_v3` |
