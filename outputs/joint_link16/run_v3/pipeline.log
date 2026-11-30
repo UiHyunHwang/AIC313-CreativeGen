@@ -1,101 +1,0 @@
-slots [227, 255, 9, 49, 240]
-Loading stabilityai/stable-diffusion-xl-base-1.0 at 462165984030d82259a11f4367a4eed129e94a7b
-Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]Loading pipeline components...:  14%|█▍        | 1/7 [00:00<00:00,  6.20it/s]Loading pipeline components...:  43%|████▎     | 3/7 [00:00<00:00,  6.18it/s]Loading pipeline components...:  57%|█████▋    | 4/7 [00:01<00:00,  3.06it/s]Loading pipeline components...:  71%|███████▏  | 5/7 [00:01<00:00,  3.96it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  5.46it/s]
-There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
-/root/miniconda3/envs/creativegen/lib/python3.11/site-packages/diffusers/pipelines/pipeline_utils.py:2300: FutureWarning: `enable_vae_tiling` is deprecated and will be removed in version 0.40.0. Calling `enable_vae_tiling()` on a `StableDiffusionXLPipeline` is deprecated and this method will be removed in a future version. Please use `pipe.vae.enable_tiling()`.
-  deprecate(
-update 1/12: 255/1275 tiles, 40s
-update 1/12: 510/1275 tiles, 79s
-update 1/12: 765/1275 tiles, 120s
-update 1/12: 1020/1275 tiles, 160s
-update 1/12: 1275/1275 tiles, 200s
-{'update': 1, 't': 836, 'low': 1.0, 'full': 0.0, 'preview_pool': 4, 'latent_gap_before_sync': [0.8902149200439453, 1.0251225233078003, 0.9371997714042664, 0.933688223361969, 1.2302720546722412], 'seconds': 228.33651328086853}
-update 2/12: 255/1275 tiles, 270s
-update 2/12: 510/1275 tiles, 309s
-update 2/12: 765/1275 tiles, 348s
-update 2/12: 1020/1275 tiles, 390s
-update 2/12: 1275/1275 tiles, 436s
-{'update': 2, 't': 760, 'low': 1.0, 'full': 0.25, 'preview_pool': 4, 'latent_gap_before_sync': [0.7204750180244446, 0.7431876063346863, 0.7389198541641235, 0.8620990514755249, 0.7491458654403687], 'seconds': 464.39139676094055}
-update 3/12: 255/1275 tiles, 509s
-update 3/12: 510/1275 tiles, 554s
-update 3/12: 765/1275 tiles, 599s
-update 3/12: 1020/1275 tiles, 643s
-update 3/12: 1275/1275 tiles, 684s
-{'update': 3, 't': 684, 'low': 1.0, 'full': 0.45, 'preview_pool': 4, 'latent_gap_before_sync': [0.8234413266181946, 0.6683627367019653, 0.8240877389907837, 0.8226004242897034, 0.7037874460220337], 'seconds': 712.71333360672}
-update 4/12: 255/1275 tiles, 756s
-update 4/12: 510/1275 tiles, 795s
-update 4/12: 765/1275 tiles, 836s
-update 4/12: 1020/1275 tiles, 876s
-update 4/12: 1275/1275 tiles, 914s
-{'update': 4, 't': 608, 'low': 1.0, 'full': 0.6, 'preview_pool': 4, 'latent_gap_before_sync': [0.6878994703292847, 0.680206298828125, 0.6778814792633057, 0.7340590953826904, 0.6421117782592773], 'seconds': 942.9865381717682}
-update 5/12: 255/1275 tiles, 983s
-update 5/12: 510/1275 tiles, 1022s
-update 5/12: 765/1275 tiles, 1061s
-update 5/12: 1020/1275 tiles, 1100s
-update 5/12: 1275/1275 tiles, 1140s
-{'update': 5, 't': 532, 'low': 1.0, 'full': 0.75, 'preview_pool': 4, 'latent_gap_before_sync': [0.5938954949378967, 0.5817000865936279, 0.6995252966880798, 0.6047742366790771, 0.6797212362289429], 'seconds': 1168.3233313560486}
-update 6/12: 255/1275 tiles, 1208s
-update 6/12: 510/1275 tiles, 1249s
-update 6/12: 765/1275 tiles, 1290s
-update 6/12: 1020/1275 tiles, 1330s
-update 6/12: 1275/1275 tiles, 1372s
-{'update': 6, 't': 456, 'low': 1.0, 'full': 0.85, 'preview_pool': 4, 'latent_gap_before_sync': [0.48432424664497375, 0.45752426981925964, 0.5479761362075806, 0.48648351430892944, 0.5035587549209595], 'seconds': 1400.2101953029633}
-update 7/12: 255/1275 tiles, 1443s
-update 7/12: 510/1275 tiles, 1483s
-update 7/12: 765/1275 tiles, 1523s
-update 7/12: 1020/1275 tiles, 1562s
-update 7/12: 1275/1275 tiles, 1602s
-{'update': 7, 't': 380, 'low': 1.0, 'full': 0.9, 'preview_pool': 4, 'latent_gap_before_sync': [0.3588331937789917, 0.341035395860672, 0.36603501439094543, 0.3704802691936493, 0.35681986808776855], 'seconds': 1630.6335167884827}
-update 8/12: 255/1275 tiles, 1673s
-update 8/12: 510/1275 tiles, 1714s
-update 8/12: 765/1275 tiles, 1754s
-update 8/12: 1020/1275 tiles, 1794s
-update 8/12: 1275/1275 tiles, 1834s
-{'update': 8, 't': 304, 'low': 1.0, 'full': 0.9, 'preview_pool': 4, 'latent_gap_before_sync': [0.26840507984161377, 0.2647792100906372, 0.2768043279647827, 0.2737644910812378, 0.27079206705093384], 'seconds': 1863.0492033958435}
-update 9/12: 255/1275 tiles, 1903s
-update 9/12: 510/1275 tiles, 1944s
-update 9/12: 765/1275 tiles, 1986s
-update 9/12: 1020/1275 tiles, 2026s
-update 9/12: 1275/1275 tiles, 2066s
-{'update': 9, 't': 228, 'low': 1.0, 'full': 0.9, 'preview_pool': 2, 'latent_gap_before_sync': [0.35527145862579346, 0.3609044551849365, 0.3736870288848877, 0.36778393387794495, 0.3553210496902466], 'seconds': 2206.198684692383}
-update 10/12: 255/1275 tiles, 2249s
-update 10/12: 510/1275 tiles, 2289s
-update 10/12: 765/1275 tiles, 2329s
-update 10/12: 1020/1275 tiles, 2369s
-update 10/12: 1275/1275 tiles, 2410s
-{'update': 10, 't': 152, 'low': 1.0, 'full': 0.85, 'preview_pool': 2, 'latent_gap_before_sync': [0.19167108833789825, 0.18692868947982788, 0.1949981153011322, 0.18075671792030334, 0.19332808256149292], 'seconds': 2549.46199798584}
-update 11/12: 255/1275 tiles, 2590s
-update 11/12: 510/1275 tiles, 2631s
-update 11/12: 765/1275 tiles, 2671s
-update 11/12: 1020/1275 tiles, 2711s
-update 11/12: 1275/1275 tiles, 2751s
-{'update': 11, 't': 76, 'low': 0.8, 'full': 0.6, 'preview_pool': 2, 'latent_gap_before_sync': [0.14148306846618652, 0.13225996494293213, 0.1470121443271637, 0.13194158673286438, 0.14431221783161163], 'seconds': 2890.3970987796783}
-update 12/12: 255/1275 tiles, 2932s
-update 12/12: 510/1275 tiles, 2973s
-update 12/12: 765/1275 tiles, 3013s
-update 12/12: 1020/1275 tiles, 3052s
-update 12/12: 1275/1275 tiles, 3091s
-{'update': 12, 't': 0, 'low': 0.0, 'full': 0.0, 'seconds': 3092.875096321106}
-done
-Loading stabilityai/stable-diffusion-xl-base-1.0 at 462165984030d82259a11f4367a4eed129e94a7b
-Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]Loading pipeline components...:  14%|█▍        | 1/7 [00:00<00:03,  1.54it/s]Loading pipeline components...:  57%|█████▋    | 4/7 [00:00<00:00,  6.28it/s]Loading pipeline components...:  86%|████████▌ | 6/7 [00:01<00:00,  6.65it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  6.00it/s]
-There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
-/root/miniconda3/envs/creativegen/lib/python3.11/site-packages/diffusers/pipelines/pipeline_utils.py:2300: FutureWarning: `enable_vae_tiling` is deprecated and will be removed in version 0.40.0. Calling `enable_vae_tiling()` on a `StableDiffusionXLPipeline` is deprecated and this method will be removed in a future version. Please use `pipe.vae.enable_tiling()`.
-  deprecate(
-decoded spider_man
-decoded iron_man
-decoded captain_america
-decoded hulk
-decoded thor
-{'parent': 'spider_man', 'child': 'thor', 'row': 15, 'column': 4, 'link_vs_child_mae': {'64px': 11.896159172058105, '256px': 14.807682991027832, '1024px': 19.31148338317871}, 'control_vs_child_mae': {'64px': 31.47705078125, '256px': 38.03303527832031, '1024px': 41.789188385009766}, 'seam': {'joint': 26.88411521911621, 'control': 31.63411521911621, 'paste': 28.25716209411621, 'ordinary_cells_median': 29.02474021911621}}
-{'parent': 'iron_man', 'child': 'spider_man', 'row': 16, 'column': 16, 'link_vs_child_mae': {'64px': 5.888916015625, '256px': 9.752385139465332, '1024px': 14.5906400680542}, 'control_vs_child_mae': {'64px': 26.79052734375, '256px': 34.28855514526367, '1024px': 38.40778732299805}, 'seam': {'joint': 36.645835876464844, 'control': 45.29296875, 'paste': 36.13801956176758, 'ordinary_cells_median': 30.62760353088379}}
-{'parent': 'captain_america', 'child': 'iron_man', 'row': 1, 'column': 10, 'link_vs_child_mae': {'64px': 10.936198234558105, '256px': 14.012420654296875, '1024px': 18.31983757019043}, 'control_vs_child_mae': {'64px': 31.60148048400879, '256px': 38.46726989746094, '1024px': 42.6904296875}, 'seam': {'joint': 27.42708396911621, 'control': 28.5390625, 'paste': 27.572050094604492, 'ordinary_cells_median': 26.58658790588379}}
-{'parent': 'hulk', 'child': 'captain_america', 'row': 4, 'column': 2, 'link_vs_child_mae': {'64px': 8.185627937316895, '256px': 10.833984375, '1024px': 15.437939643859863}, 'control_vs_child_mae': {'64px': 20.02498435974121, '256px': 26.981924057006836, '1024px': 30.69489860534668}, 'seam': {'joint': 24.932941436767578, 'control': 30.723957061767578, 'paste': 25.548828125, 'ordinary_cells_median': 27.876300811767578}}
-{'parent': 'thor', 'child': 'hulk', 'row': 16, 'column': 1, 'link_vs_child_mae': {'64px': 11.683756828308105, '256px': 13.954747200012207, '1024px': 17.662376403808594}, 'control_vs_child_mae': {'64px': 28.4755859375, '256px': 34.852996826171875, '1024px': 38.31814193725586}, 'seam': {'joint': 23.063800811767578, 'control': 31.264324188232422, 'paste': 24.365886688232422, 'ordinary_cells_median': 35.15364456176758}}
-filmed leg 0
-filmed leg 1
-filmed leg 2
-filmed leg 3
-filmed leg 4
-done
-verified: targets, 5 boards, video, overviews, seamless leg boundaries, links closer than control

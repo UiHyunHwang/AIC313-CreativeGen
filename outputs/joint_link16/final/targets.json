@@ -1,0 +1,675 @@
+{
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "targets": [
+    {
+      "hero": "spider_man",
+      "seed": 9700000,
+      "steps": 20,
+      "guidance_scale": 5.0,
+      "prompt": "A close front-facing head-and-shoulders portrait of Spider-Man, his red webbed mask and two large white eyes filling the frame, a night city skyline with distant window lights behind him.",
+      "negative_prompt": "",
+      "png": "targets/spider_man.png",
+      "png_sha256": "9d7b16a71d74247bb8374c91b2c82e3826fc4b88421c3c06849c225d9b6d349a",
+      "latent_sha256": "812353614de2ddcfedb41246b98fe392173fd81c8307b79f2a8fe4e4b4f28cd8",
+      "selection": {
+        "candidates": 6,
+        "seeds": [
+          9700000,
+          9700001,
+          9700002,
+          9700003,
+          9700004,
+          9700005
+        ],
+        "rule": "seed chosen jointly (below) with the candidate prompt, then redrawn at that seed with a prompt naming a background",
+        "history": "2 draws at the selected seed. Draw 1 ('A centered front-facing portrait of Spider-Man, his red webbed mask and two large white eyes filling the frame, against a night city skyline with dark rooftops and distant window lights.') became a small full-body figure (CLIP 16x16 readability 0.21) and was rejected by eye and score; draw 2 (this prompt) scored 0.68."
+      }
+    },
+    {
+      "hero": "iron_man",
+      "seed": 9701004,
+      "steps": 24,
+      "guidance_scale": 5.0,
+      "prompt": "Iron Man in three-quarter view, helmet and massive red armored shoulders filling the frame, burgundy faceplate with a hint of aged copper, icy white eyes and blue steel reflections in a dark city alley.",
+      "negative_prompt": "broad bright yellow faceplate, golden yellow lighting, white studio backdrop, unmasked human, distant figure, words",
+      "png": "targets/iron_man.png",
+      "png_sha256": "126b1d64b327d513decc81c0bfd0f62f286f0e08626cedd3fbe2ad3bc8fa1de5",
+      "latent_sha256": "f8cfe2cb2e457c9c327f4672eb40244fd34cb1ca875aba36134945025b56b48e",
+      "selection": {
+        "candidates": 6,
+        "seeds": [
+          9701000,
+          9701001,
+          9701002,
+          9701003,
+          9701004,
+          9701005
+        ],
+        "rule": "joint minimum over all combinations of link cost + 0.05 x (1 - CLIP readability); no manual step"
+      }
+    },
+    {
+      "hero": "captain_america",
+      "seed": 9702000,
+      "steps": 24,
+      "guidance_scale": 5.0,
+      "prompt": "A centered close portrait of Captain America wearing his dark blue A helmet, his face in warm copper light with a broad crimson shield and charcoal steel background.",
+      "negative_prompt": "",
+      "png": "targets/captain_america.png",
+      "png_sha256": "c587e8a77aedb3ed3f47281072912be6d0a5442f602ade37e04ad9c07363eb8a",
+      "latent_sha256": "d70be651c2fd4b50640bea0eb6aad6ab116b056194de21a305d7042caf4f0a62",
+      "selection": {
+        "candidates": 6,
+        "seeds": [
+          9702000,
+          9702001,
+          9702002,
+          9702003,
+          9702004,
+          9702005
+        ],
+        "rule": "joint minimum over all combinations of link cost + 0.05 x (1 - CLIP readability); no manual step"
+      }
+    },
+    {
+      "hero": "hulk",
+      "seed": 9703005,
+      "steps": 24,
+      "guidance_scale": 5.0,
+      "prompt": "A close cinematic head-and-shoulders portrait of Marvel's Incredible Hulk, a massive olive-green face, short black hair and a furrowed brow, copper rim light on his cheek, a dark storm-blue steelworks with warm red furnace reflections behind him.",
+      "negative_prompt": "white studio background, isolated cutout, distant figure",
+      "png": "targets/hulk.png",
+      "png_sha256": "a149ceec0c6c2004569f3086d5166c1a7b3925ab0e38504714bcd5b1e3a31fae",
+      "latent_sha256": "2c3a920888fb34b5b6ce29495ea9519ca62043b9731de866a8cbf1775e45a2d5",
+      "selection": {
+        "candidates": 6,
+        "seeds": [
+          9703000,
+          9703001,
+          9703002,
+          9703003,
+          9703004,
+          9703005
+        ],
+        "rule": "joint minimum over all combinations of link cost + 0.05 x (1 - CLIP readability); no manual step"
+      }
+    },
+    {
+      "hero": "thor",
+      "seed": 9704003,
+      "steps": 24,
+      "guidance_scale": 5.0,
+      "prompt": "Thor, the Marvel god of thunder, a close cinematic portrait of a battle-worn blond bearded warrior with long golden hair and a deep crimson cape over dark silver Asgardian armor, Mjolnir beside his shoulder, storm-blue stone arches and warm copper rim light.",
+      "negative_prompt": "white studio background, isolated cutout, distant figure",
+      "png": "targets/thor.png",
+      "png_sha256": "ce432065244b5bbb6f547dd6a4fe94267cc58987ef7616dbbca42122905d1373",
+      "latent_sha256": "26f7503d9f323897202d41472ab41d93c8d68acb01d99d4fd98d87127471802f",
+      "selection": {
+        "candidates": 6,
+        "seeds": [
+          9704000,
+          9704001,
+          9704002,
+          9704003,
+          9704004,
+          9704005
+        ],
+        "rule": "joint minimum over all combinations of link cost + 0.05 x (1 - CLIP readability); no manual step"
+      }
+    }
+  ],
+  "target_samples_drawn": 32,
+  "selection": {
+    "read_weight": 0.05,
+    "clip": {
+      "model": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "labels": [
+        "a portrait of Spider-Man",
+        "a portrait of Iron Man",
+        "a portrait of Captain America",
+        "a portrait of the Hulk",
+        "a portrait of Thor"
+      ]
+    },
+    "best": {
+      "pick": [
+        0,
+        4,
+        0,
+        5,
+        3
+      ],
+      "total": 0.3105423323111609,
+      "link": 0.26671388365793974,
+      "unreadability": 0.8765689730644226
+    },
+    "runner_up": [
+      {
+        "pick": [
+          3,
+          4,
+          0,
+          5,
+          3
+        ],
+        "total": 0.310682691144757
+      },
+      {
+        "pick": [
+          0,
+          4,
+          0,
+          1,
+          3
+        ],
+        "total": 0.31367731858044867
+      },
+      {
+        "pick": [
+          3,
+          4,
+          0,
+          1,
+          3
+        ],
+        "total": 0.31381767741404476
+      },
+      {
+        "pick": [
+          0,
+          4,
+          1,
+          5,
+          3
+        ],
+        "total": 0.3147387655451894
+      },
+      {
+        "pick": [
+          3,
+          4,
+          1,
+          5,
+          3
+        ],
+        "total": 0.3148791243787855
+      }
+    ],
+    "link_matrix": [
+      [
+        [
+          0.06550189121626318,
+          0.07626737141981721,
+          0.07902218215167522,
+          0.06870199493132532,
+          0.059618484973907475,
+          0.07567129693925381
+        ],
+        [
+          0.05900323214009405,
+          0.06153140785172582,
+          0.07042296938598155,
+          0.05815561325289309,
+          0.04629439455457032,
+          0.05627644341439009
+        ],
+        [
+          0.06876141019165516,
+          0.062277427315711974,
+          0.06499388534575701,
+          0.06542364172637463,
+          0.047806020081043246,
+          0.06365507040172816
+        ],
+        [
+          0.062261349707841876,
+          0.06519559007138015,
+          0.06446677139028907,
+          0.05695221535861493,
+          0.04775064308196307,
+          0.06240954864770175
+        ],
+        [
+          0.05719514996744693,
+          0.057166962046176203,
+          0.0728670340962708,
+          0.05199279598891736,
+          0.04640939510427415,
+          0.05307699907571078
+        ],
+        [
+          0.07306015193462373,
+          0.071167828515172,
+          0.07429487705230714,
+          0.07523018643260002,
+          0.0732237245887518,
+          0.06722946595400572
+        ]
+      ],
+      [
+        [
+          0.05085484404116869,
+          0.06852103061974049,
+          0.05601846631616354,
+          0.051400549709796906,
+          0.05413497630506754,
+          0.04828057517297566
+        ],
+        [
+          0.06786286630667746,
+          0.08737198077142239,
+          0.06557372603565455,
+          0.04691787636838854,
+          0.0677555000409484,
+          0.048468288080766794
+        ],
+        [
+          0.05505613870918751,
+          0.08284601122140885,
+          0.05947090536355973,
+          0.04813754390925169,
+          0.06242370065301657,
+          0.0447860848158598
+        ],
+        [
+          0.05320673144888133,
+          0.08158210124820471,
+          0.06931827850639821,
+          0.05738046374171972,
+          0.06792680397629738,
+          0.05528459888882935
+        ],
+        [
+          0.04364377376623452,
+          0.07816675966605544,
+          0.06238231901079416,
+          0.04391862689517438,
+          0.054765310138463974,
+          0.04722819062881172
+        ],
+        [
+          0.06131994663737715,
+          0.08522823182865977,
+          0.07424872908741237,
+          0.05186247639358044,
+          0.06656133569777012,
+          0.05721061557997018
+        ]
+      ],
+      [
+        [
+          0.06814337172545493,
+          0.0485766714438796,
+          0.04437957257032395,
+          0.054487059451639654,
+          0.058436081372201444,
+          0.04881322989240289
+        ],
+        [
+          0.06088662100955844,
+          0.04693742208182812,
+          0.0367979995906353,
+          0.05274531310424209,
+          0.04869468528777361,
+          0.03836835050024093
+        ],
+        [
+          0.07365429680794477,
+          0.052021630108356476,
+          0.04818785879760981,
+          0.055449122004210954,
+          0.06446942500770092,
+          0.04743010797537864
+        ],
+        [
+          0.05929922591894865,
+          0.0557525287847966,
+          0.04456424647942185,
+          0.06053503369912505,
+          0.05527392216026783,
+          0.04525380060076714
+        ],
+        [
+          0.08227147096768023,
+          0.06161758601665497,
+          0.0645936319604516,
+          0.06445182031020523,
+          0.07765190927311778,
+          0.07194489892572165
+        ],
+        [
+          0.0769535142928362,
+          0.05137470979243517,
+          0.04697604775428772,
+          0.052920471318066126,
+          0.06240130960941315,
+          0.04632258554920554
+        ]
+      ],
+      [
+        [
+          0.05040568392723799,
+          0.050784616451710465,
+          0.04230341389775276,
+          0.05662440676242113,
+          0.0380943279247731,
+          0.04255894129164517
+        ],
+        [
+          0.047355347685515886,
+          0.05293176844716073,
+          0.036970259994268416,
+          0.06025706510990858,
+          0.035978781152516605,
+          0.04500295845791698
+        ],
+        [
+          0.05903929206542671,
+          0.0566274372395128,
+          0.041596947750076656,
+          0.058147238008677965,
+          0.04525028578937054,
+          0.053331076540052896
+        ],
+        [
+          0.05136561510153115,
+          0.05192549922503531,
+          0.03044789489358664,
+          0.050016269413754345,
+          0.0432149359723553,
+          0.043971462035551676
+        ],
+        [
+          0.05382078578695655,
+          0.04861450558528305,
+          0.052434210851788524,
+          0.04981066128239036,
+          0.05603670030832291,
+          0.05414765714667738
+        ],
+        [
+          0.03726948958355934,
+          0.04514335095882416,
+          0.04486729484051466,
+          0.0506441276986152,
+          0.04676711838692427,
+          0.04982581781223416
+        ]
+      ],
+      [
+        [
+          0.07184844622388482,
+          0.06026741731911898,
+          0.07976642614230514,
+          0.07003798820078373,
+          0.08251931117847562,
+          0.07152130561880768
+        ],
+        [
+          0.07006436195224523,
+          0.05977845583111048,
+          0.07415544097311795,
+          0.07103697778657078,
+          0.08581855855882167,
+          0.06196202393621207
+        ],
+        [
+          0.06986745484173298,
+          0.05786592010408641,
+          0.063429397623986,
+          0.06507944539189339,
+          0.08727038335055114,
+          0.06090402193367482
+        ],
+        [
+          0.06542655657976866,
+          0.05248272381722928,
+          0.06267773471772671,
+          0.06624389719218016,
+          0.0794459785334766,
+          0.05866254400461912
+        ],
+        [
+          0.08056078711524606,
+          0.0644561406224966,
+          0.07709432994015515,
+          0.07624758109450341,
+          0.10148988291621208,
+          0.06717948839068413
+        ],
+        [
+          0.07449408397078515,
+          0.056123367697000506,
+          0.08105174666270615,
+          0.06400539856404067,
+          0.09256452843546868,
+          0.06607131473720074
+        ]
+      ]
+    ],
+    "candidates": {
+      "spider_man": [
+        {
+          "seed": 9700000,
+          "file": "candidates/spider_man_9700000.png",
+          "latent_sha256": "a6d8c313f409d2e51778dabdaffe54cf064137654b61e5af7e3ea440a8c5aaf8",
+          "clip_layout": 0.946148157119751,
+          "clip_full": 0.9994507431983948
+        },
+        {
+          "seed": 9700001,
+          "file": "candidates/spider_man_9700001.png",
+          "latent_sha256": "09c99175fdbd7c18ab87dffb9123adf2607b52df7c3cd90d700ed858098cba60",
+          "clip_layout": 0.8482796549797058,
+          "clip_full": 0.9981119632720947
+        },
+        {
+          "seed": 9700002,
+          "file": "candidates/spider_man_9700002.png",
+          "latent_sha256": "d0aa3aa5f38ea726b69d67398a28b87d91aa5ba086f3d5fb16609fac1d354959",
+          "clip_layout": 0.33225420117378235,
+          "clip_full": 0.9981403350830078
+        },
+        {
+          "seed": 9700003,
+          "file": "candidates/spider_man_9700003.png",
+          "latent_sha256": "47e470594955619026aebb6ed296e5fbd5c882a9ccb366a20bf6dd890fe774d3",
+          "clip_layout": 0.7138424515724182,
+          "clip_full": 0.9994668364524841
+        },
+        {
+          "seed": 9700004,
+          "file": "candidates/spider_man_9700004.png",
+          "latent_sha256": "7c05715cd0a3dfad502c1722295ca7edae2e8ec7384fffd246751ad103fae4d9",
+          "clip_layout": 0.6357006430625916,
+          "clip_full": 0.9959173798561096
+        },
+        {
+          "seed": 9700005,
+          "file": "candidates/spider_man_9700005.png",
+          "latent_sha256": "e8022d7c8258a94505a6dd1d58ba2ab36636be244bd4f14a8a66cbfbcc573306",
+          "clip_layout": 0.5633495450019836,
+          "clip_full": 0.9995482563972473
+        }
+      ],
+      "iron_man": [
+        {
+          "seed": 9701000,
+          "file": "candidates/iron_man_9701000.png",
+          "latent_sha256": "1ff66074bc0f22aceafda200d46b1a88240f06aa057fc4bab02b6bdf54bc8c3c",
+          "clip_layout": 0.6350480318069458,
+          "clip_full": 0.998450517654419
+        },
+        {
+          "seed": 9701001,
+          "file": "candidates/iron_man_9701001.png",
+          "latent_sha256": "bd4c08f2884e13a26c5e25cf33654ede4ce537c80b448ef356bdc3f4d967fa51",
+          "clip_layout": 0.40022924542427063,
+          "clip_full": 0.995385468006134
+        },
+        {
+          "seed": 9701002,
+          "file": "candidates/iron_man_9701002.png",
+          "latent_sha256": "e033428b9634816c0518d8a07a44dfd6062cc4a5df10d5918bc4ccda57b96b68",
+          "clip_layout": 0.3038063943386078,
+          "clip_full": 0.9937426447868347
+        },
+        {
+          "seed": 9701003,
+          "file": "candidates/iron_man_9701003.png",
+          "latent_sha256": "f8cad1fad9768b3562d1bb0ad2bc9c0cfe14e5aefc74b433167b8bf09051e412",
+          "clip_layout": 0.6678664088249207,
+          "clip_full": 0.9971873164176941
+        },
+        {
+          "seed": 9701004,
+          "file": "candidates/iron_man_9701004.png",
+          "latent_sha256": "f8cfe2cb2e457c9c327f4672eb40244fd34cb1ca875aba36134945025b56b48e",
+          "clip_layout": 0.7665143609046936,
+          "clip_full": 0.9902082085609436
+        },
+        {
+          "seed": 9701005,
+          "file": "candidates/iron_man_9701005.png",
+          "latent_sha256": "b3938a1010f08a891bc0a4d43583d654cd669363dbd4fc0efc7fd4ec4a4d921b",
+          "clip_layout": 0.5023480653762817,
+          "clip_full": 0.9945458173751831
+        }
+      ],
+      "captain_america": [
+        {
+          "seed": 9702000,
+          "file": "candidates/captain_america_9702000.png",
+          "latent_sha256": "d70be651c2fd4b50640bea0eb6aad6ab116b056194de21a305d7042caf4f0a62",
+          "clip_layout": 0.9733753204345703,
+          "clip_full": 0.9961205124855042
+        },
+        {
+          "seed": 9702001,
+          "file": "candidates/captain_america_9702001.png",
+          "latent_sha256": "1a363992772c7ef0ad6aaa5c8e43e0c8ca0d082c65246f505c09011d8d2a0b14",
+          "clip_layout": 0.8520959615707397,
+          "clip_full": 0.9991920590400696
+        },
+        {
+          "seed": 9702002,
+          "file": "candidates/captain_america_9702002.png",
+          "latent_sha256": "f4b9380a9933811822f142398a3efc6eb8a54c2b72c80a2ab787737f98a08e2b",
+          "clip_layout": 0.7775229215621948,
+          "clip_full": 0.9981531500816345
+        },
+        {
+          "seed": 9702003,
+          "file": "candidates/captain_america_9702003.png",
+          "latent_sha256": "494c253bb6564a5aa1083b2a9fcbb165856d372f3323cf71cbab7ff908d6fee9",
+          "clip_layout": 0.6430772542953491,
+          "clip_full": 0.9985901713371277
+        },
+        {
+          "seed": 9702004,
+          "file": "candidates/captain_america_9702004.png",
+          "latent_sha256": "b974632385f533754f7d31ddb53c7411b3908636c6988c92e0a208423ea9d8b3",
+          "clip_layout": 0.7454926371574402,
+          "clip_full": 0.9990737438201904
+        },
+        {
+          "seed": 9702005,
+          "file": "candidates/captain_america_9702005.png",
+          "latent_sha256": "a486e7b381f73109a0e1ad6d52d854f5e2272c129f8f8ef2830434c3aa05a32f",
+          "clip_layout": 0.9332625269889832,
+          "clip_full": 0.998641312122345
+        }
+      ],
+      "hulk": [
+        {
+          "seed": 9703000,
+          "file": "candidates/hulk_9703000.png",
+          "latent_sha256": "24d83d92f78d43b401a0f501cb8bc7dc55761674c97c217c26b9f9a625f2cb8e",
+          "clip_layout": 0.8107669949531555,
+          "clip_full": 0.9992745518684387
+        },
+        {
+          "seed": 9703001,
+          "file": "candidates/hulk_9703001.png",
+          "latent_sha256": "60c3e727572d3967d100487113cc459752896f942039af9d20c39694b3abf1b6",
+          "clip_layout": 0.9633471965789795,
+          "clip_full": 0.9990726709365845
+        },
+        {
+          "seed": 9703002,
+          "file": "candidates/hulk_9703002.png",
+          "latent_sha256": "e1393c030d9f8956dd622b762361dec7b5f2a8a0edb6fea9d159586c4f82b98f",
+          "clip_layout": 0.8495233654975891,
+          "clip_full": 0.9992907047271729
+        },
+        {
+          "seed": 9703003,
+          "file": "candidates/hulk_9703003.png",
+          "latent_sha256": "bf2a43e624f1fcf0e6bcc4a5b36eb9738c0c70e76b117ba4b5bfa7f76840804f",
+          "clip_layout": 0.5629473328590393,
+          "clip_full": 0.998572587966919
+        },
+        {
+          "seed": 9703004,
+          "file": "candidates/hulk_9703004.png",
+          "latent_sha256": "4a8f9daeb83860ba0077a97859cb3556eb8d1db82ca8b5f0dcb24ab8c5ca5527",
+          "clip_layout": 0.9483348727226257,
+          "clip_full": 0.9978604912757874
+        },
+        {
+          "seed": 9703005,
+          "file": "candidates/hulk_9703005.png",
+          "latent_sha256": "2c3a920888fb34b5b6ce29495ea9519ca62043b9731de866a8cbf1775e45a2d5",
+          "clip_layout": 0.9479261636734009,
+          "clip_full": 0.999808132648468
+        }
+      ],
+      "thor": [
+        {
+          "seed": 9704000,
+          "file": "candidates/thor_9704000.png",
+          "latent_sha256": "49e63d3b672785160a8affb159d586031b253fd8394d77aa700a6ff545c1ec24",
+          "clip_layout": 0.26885223388671875,
+          "clip_full": 0.9973105192184448
+        },
+        {
+          "seed": 9704001,
+          "file": "candidates/thor_9704001.png",
+          "latent_sha256": "312c539877a5c12aa3a8010acd1c6fd8431481366e2c27343a28c61e49e8fe8a",
+          "clip_layout": 0.48752665519714355,
+          "clip_full": 0.9950608611106873
+        },
+        {
+          "seed": 9704002,
+          "file": "candidates/thor_9704002.png",
+          "latent_sha256": "3cea31a4e817169af7246ddf18d56b6b5c88132c537ecafcae831ddf5ad72975",
+          "clip_layout": 0.23046176135540009,
+          "clip_full": 0.9925784468650818
+        },
+        {
+          "seed": 9704003,
+          "file": "candidates/thor_9704003.png",
+          "latent_sha256": "26f7503d9f323897202d41472ab41d93c8d68acb01d99d4fd98d87127471802f",
+          "clip_layout": 0.4894670248031616,
+          "clip_full": 0.9976744055747986
+        },
+        {
+          "seed": 9704004,
+          "file": "candidates/thor_9704004.png",
+          "latent_sha256": "7608727f46fc61ab70d70df06465ef6c7c7fc2acc1d26043d90ef86dfc06d5a5",
+          "clip_layout": 0.14632244408130646,
+          "clip_full": 0.9955593347549438
+        },
+        {
+          "seed": 9704005,
+          "file": "candidates/thor_9704005.png",
+          "latent_sha256": "23396afd87d661aaf380da1a7783413c76d5558201d730f83dbdfdc52d7e64d7",
+          "clip_layout": 0.32332098484039307,
+          "clip_full": 0.9945165514945984
+        }
+      ]
+    }
+  }
+}

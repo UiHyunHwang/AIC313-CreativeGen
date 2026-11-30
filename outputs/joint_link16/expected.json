@@ -1,0 +1,47 @@
+{
+  "note": "Digests of the submitted run (formerly run_v5). verify.py compares a fresh run against them.",
+  "targets": {
+    "spider_man": {
+      "seed": 9700000,
+      "latent_sha256": "812353614de2ddcfedb41246b98fe392173fd81c8307b79f2a8fe4e4b4f28cd8"
+    },
+    "iron_man": {
+      "seed": 9701004,
+      "latent_sha256": "f8cfe2cb2e457c9c327f4672eb40244fd34cb1ca875aba36134945025b56b48e"
+    },
+    "captain_america": {
+      "seed": 9702000,
+      "latent_sha256": "d70be651c2fd4b50640bea0eb6aad6ab116b056194de21a305d7042caf4f0a62"
+    },
+    "hulk": {
+      "seed": 9703005,
+      "latent_sha256": "2c3a920888fb34b5b6ce29495ea9519ca62043b9731de866a8cbf1775e45a2d5"
+    },
+    "thor": {
+      "seed": 9704003,
+      "latent_sha256": "26f7503d9f323897202d41472ab41d93c8d68acb01d99d4fd98d87127471802f"
+    }
+  },
+  "slots": [
+    220,
+    16,
+    9,
+    49,
+    240
+  ],
+  "boards": {
+    "board_0_spider_man.safetensors": "954f0af2cd10639efd75f9be7bfa02dca5eb09075b594484e36ab4f46810066d",
+    "board_1_iron_man.safetensors": "dee3674d773d742b000b8758cd47d2a2112c421e6ff251d83662face6a4ff479",
+    "board_2_captain_america.safetensors": "ba828dff28ca9439aecb27c781a844ec50820a9bf3f637a85961069b10818702",
+    "board_3_hulk.safetensors": "759287e7a0c7b96a83edd6c539fd9119572ad9e36b796474eafbbd2e9e2e1e28",
+    "board_4_thor.safetensors": "275378b780b5aa97cab13c7b0eaa9cda396530af38c94ef3bfac64b58d83ccbf"
+  },
+  "overviews": {
+    "spider_man": "f3521fe15202200f5b8c21602a3b5d6dbb12e5373d5f579447cebd18cc775951",
+    "iron_man": "a1256acfe98943bb37d28d6b2c24f8b1b1dd833173b7482b820c44d5e5d417bb",
+    "captain_america": "27ee6437d9e8d1e893ebfdd14b3f659390f56e396f62fdbd8d1ff10fae22f1df",
+    "hulk": "7bed9cd346cd69ee16a525cc36fd972e1efca521388aba5a4eb052f84176e8a8",
+    "thor": "68af3562f3cae041ecf220961077337147479c979550d0bc6cf0cc6efe4528b9"
+  },
+  "video_sha256": "883ed74f067ffb9e8090fc4d6226c34c510a5c23508d6efb8520863f57c9942b"
+}

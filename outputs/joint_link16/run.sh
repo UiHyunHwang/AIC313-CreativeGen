@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
-# Rebuild the joint-link experiment from an empty directory.
-# Usage (from the repository root, creativegen environment active):
-#   bash outputs/joint_link16/run.sh [output_dir]
+# Reproduce the final artwork from an empty directory on one 20 GB GPU (~75 min).
+#   bash outputs/joint_link16/run.sh [output_dir]        (run from the repository root)
+# Optional: RECORD=1 also records board 4 and films its sampling (thor_from_hulk_denoising.mp4).
 set -euo pipefail
-OUT=${1:-outputs/joint_link16/run}
-export PYTHONPATH=. OMP_NUM_THREADS=2 HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1} TRANSFORMERS_OFFLINE=${TRANSFORMERS_OFFLINE:-1}
-python -m outputs.joint_link16.targets  "$OUT"   # 5 portraits, bit-exact check  (~1 min)
-python -m outputs.joint_link16.generate "$OUT"   # joint sampling, resumable      (~51 min)
-python -m outputs.joint_link16.render   "$OUT"   # boards, metrics, MP4           (~12 min)
-python -m outputs.joint_link16.verify   "$OUT"
+OUT=${1:-outputs/joint_link16/final}
+export PYTHONPATH=. OMP_NUM_THREADS=${OMP_NUM_THREADS:-2}
+mkdir -p "$OUT"
+python -m outputs.joint_link16.targets  "$OUT"                                   # 1. 30 candidates, selection, Spider-Man scene (~6 min)
+python -m outputs.joint_link16.generate "$OUT" ${RECORD:+--record-board 4}       # 2. joint sampling of 1,285 tiles (~52 min)
+python -m outputs.joint_link16.render   "$OUT"                                   # 3. boards, metrics, MP4 (~12 min)
+python -m outputs.joint_link16.verify   "$OUT"                                   # 4. checks + byte comparison with expected.json
+if [ -n "${RECORD:-}" ]; then
+  python -m outputs.joint_link16.visualize "$OUT" --board 4 --video "$OUT/thor_from_hulk_denoising.mp4"   # ~10 min
+fi

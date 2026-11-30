@@ -1,14 +1,16 @@
-"""Small test of the rainbow flare artefacts of the tile sampler (single-prompt rule).
+"""Small test of the rainbow flare artefacts of the tile sampler.
 
-Re-samples a fixed set of ordinary tiles of an existing run with sampler variants and
-measures, on the decoded 1,024 px tiles:
+Re-samples a fixed set of ordinary tiles of a run with sampler variants and measures,
+on the decoded 1,024 px tiles:
   neon   fraction of pixels that are saturated and bright (HSV s > .5, v > .5) with a
          green or violet/magenta hue (70-170 or 260-330 degrees), colours absent from the
          Spider-Man/Thor and Captain/Iron palettes used here, i.e. the flares
   hot    fraction of pixels with s > .85 and v > .6 (any hue)
   mae1   |mean tile colour - mean target cell colour| (8-bit RGB): the far-view colour
   mae4   the same on a 4 x 4 reduction of tile and cell
-The baseline variant must reproduce the run's tiles exactly (checked).
+"baseline" is the sampler before the fix (the raw upscaled latent kept in bright areas).
+"nomask_bright" is the fix used by generate.py; it must reproduce the run's tiles
+exactly (checked in round 2).
 """
 import argparse
 import time
@@ -90,7 +92,7 @@ def main(run, out, rnd):
     out.mkdir(parents=True, exist_ok=True)
     targets = R.read_json(run / "targets.json")["targets"]
     gen = R.read_json(run / "generation.json")
-    assert gen["tile_rule"] == "single"
+    assert gen["tile_rule"] == "single" and gen["bright_rule"] == "coarse"
     pipe = _load_pipeline(R.config(), True)
     pipe.maybe_free_model_hooks(); pipe.remove_all_hooks()
     pipe.text_encoder.to("cuda"); pipe.text_encoder_2.to("cuda")
@@ -111,8 +113,8 @@ def main(run, out, rnd):
             mask = R.weight(ref).cuda()
             for name, kw in VARIANTS.items():
                 z = sample(pipe, tail, conds[j], clean, mask, R.TILE_SEED + 1000 * j + i, **kw)
-                if name == "baseline":
-                    assert torch.equal(z.cpu(), board[f"tile_{i:03d}"]), ("baseline differs from run", j, i)
+                if name == "nomask_bright":
+                    assert torch.equal(z.cpu(), board[f"tile_{i:03d}"]), ("fix differs from run", j, i)
                 x = pipe.vae.decode(z.float() / pipe.vae.config.scaling_factor, return_dict=False)[0]
                 img = Image.fromarray(((x[0].clamp(-1, 1) + 1) * 127.5).round().byte().permute(1, 2, 0).cpu().numpy())
                 img.resize((256, 256), Image.Resampling.LANCZOS).save(out / f"b{j}_c{i:03d}_{name}.jpg", quality=90)

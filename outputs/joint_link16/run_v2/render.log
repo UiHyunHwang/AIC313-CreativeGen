@@ -1,21 +1,0 @@
-Loading stabilityai/stable-diffusion-xl-base-1.0 at 462165984030d82259a11f4367a4eed129e94a7b
-Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]Loading pipeline components...:  14%|█▍        | 1/7 [00:00<00:00,  8.78it/s]Loading pipeline components...:  57%|█████▋    | 4/7 [00:00<00:00,  8.31it/s]Loading pipeline components...:  86%|████████▌ | 6/7 [00:01<00:00,  4.90it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  6.05it/s]
-There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
-/root/miniconda3/envs/creativegen/lib/python3.11/site-packages/diffusers/pipelines/pipeline_utils.py:2300: FutureWarning: `enable_vae_tiling` is deprecated and will be removed in version 0.40.0. Calling `enable_vae_tiling()` on a `StableDiffusionXLPipeline` is deprecated and this method will be removed in a future version. Please use `pipe.vae.enable_tiling()`.
-  deprecate(
-decoded spider_man
-decoded iron_man
-decoded captain_america
-decoded hulk
-decoded thor
-{'parent': 'spider_man', 'child': 'thor', 'row': 15, 'column': 4, 'link_vs_child_mae': {'64px': 11.486572265625, '256px': 14.125534057617188, '1024px': 18.244497299194336}, 'control_vs_child_mae': {'64px': 32.13712692260742, '256px': 38.22491455078125, '1024px': 41.77486801147461}, 'seam': {'joint': 26.85677146911621, 'control': 30.241535186767578, 'paste': 27.557292938232422, 'ordinary_cells_median': 33.068359375}}
-{'parent': 'iron_man', 'child': 'spider_man', 'row': 16, 'column': 16, 'link_vs_child_mae': {'64px': 5.865234375, '256px': 9.415644645690918, '1024px': 13.9797945022583}, 'control_vs_child_mae': {'64px': 29.75472068786621, '256px': 37.63530349731445, '1024px': 41.83486557006836}, 'seam': {'joint': 20.5859375, 'control': 30.48567771911621, 'paste': 20.25, 'ordinary_cells_median': 32.69596481323242}}
-{'parent': 'captain_america', 'child': 'iron_man', 'row': 1, 'column': 10, 'link_vs_child_mae': {'64px': 9.738362312316895, '256px': 12.263590812683105, '1024px': 16.335073471069336}, 'control_vs_child_mae': {'64px': 32.17521286010742, '256px': 38.651947021484375, '1024px': 42.70573043823242}, 'seam': {'joint': 29.90885353088379, 'control': 30.55381965637207, 'paste': 30.05989646911621, 'ordinary_cells_median': 28.573566436767578}}
-{'parent': 'hulk', 'child': 'captain_america', 'row': 4, 'column': 2, 'link_vs_child_mae': {'64px': 7.693766117095947, '256px': 9.924906730651855, '1024px': 13.861481666564941}, 'control_vs_child_mae': {'64px': 21.78206443786621, '256px': 27.845809936523438, '1024px': 31.052343368530273}, 'seam': {'joint': 34.78776168823242, 'control': 39.07877731323242, 'paste': 33.682945251464844, 'ordinary_cells_median': 30.139972686767578}}
-{'parent': 'thor', 'child': 'hulk', 'row': 16, 'column': 1, 'link_vs_child_mae': {'64px': 10.381591796875, '256px': 12.522212028503418, '1024px': 16.07907485961914}, 'control_vs_child_mae': {'64px': 30.15926170349121, '256px': 35.97267532348633, '1024px': 39.18315887451172}, 'seam': {'joint': 30.274738311767578, 'control': 35.68619918823242, 'paste': 32.571617126464844, 'ordinary_cells_median': 32.86653518676758}}
-filmed leg 0
-filmed leg 1
-filmed leg 2
-filmed leg 3
-filmed leg 4
-done

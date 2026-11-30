@@ -1,6 +1,8 @@
 # AIC313 CreativeGen · PhotoQuilt with SDXL
 
-The baseline is the five-hero, 16×16 outward zoom in [the experiment directory](outputs/outward_captain_hulk_thor16/README.md). [generate.py](outputs/outward_captain_hulk_thor16/generate.py) samples the tiles, [render.py](outputs/outward_captain_hulk_thor16/render.py) places one nested board per scene, and [accelerate.py](outputs/outward_captain_hulk_thor16/accelerate.py) exports the four-lap MP4.
+**Final submission: [`outputs/joint_link16`](outputs/joint_link16/README.md).** A five-hero, 16 × 16 outward zoom whose link cells are sampled jointly with their child boards. Reproduce it from an empty directory on one 20 GB GPU with `bash outputs/joint_link16/run.sh outputs/joint_link16/final` (~75 min, byte-checked against `outputs/joint_link16/expected.json`).
+
+The earlier baseline is the five-hero, 16×16 outward zoom in [the experiment directory](outputs/outward_captain_hulk_thor16/README.md). [generate.py](outputs/outward_captain_hulk_thor16/generate.py) samples the tiles, [render.py](outputs/outward_captain_hulk_thor16/render.py) places one nested board per scene, and [accelerate.py](outputs/outward_captain_hulk_thor16/accelerate.py) exports the four-lap MP4.
 
 The source snapshot includes SDXL code, tests, experiment scripts, recipes, seed records, and verification metadata. The local PhotoQuilt working directory holds generated tiles, latents and earlier boards used by the renderer. To rebuild those inputs, follow the linked experiment README and its predecessor recipes. The MP4 exporter also requires FFmpeg with libx264. Run it from the project root with `python -m outputs.outward_captain_hulk_thor16.accelerate` after generating its inputs.
 

@@ -182,10 +182,11 @@ def main(out, board, video):
     final_file = load_file(str(out / gen["boards"][board]["file"]))
     final = {i: final_file["link"] if i == slot else final_file[f"tile_{i:03d}"] for i in range(256)}
     still = out / f"{hero}_4096.jpg"
-    finished = Image.open(still if still.exists() else R.ROOT / "run" / still.name).convert("RGB")
+    finished = Image.open(still).convert("RGB")
     rgb_map = fit_rgb_map(final, finished)
     B = Board(pipe, rgb_map, slot)
     target = R.open_rgb(out / "targets" / f"{hero}.png")
+    target_row = next(t for t in R.read_json(out / "targets.json")["targets"] if t["hero"] == hero)
 
     start = load_file(str(rec / "start.safetensors"))
     base = {i: start[f"base_{i:03d}"] for i in range(256)}
@@ -203,8 +204,8 @@ def main(out, board, video):
     # 1. Target portrait.
     tgt = target.resize((PANEL, PANEL), Image.Resampling.LANCZOS)
     emit(frame([tgt, None, None], f"1 · {name} target portrait",
-               f"SDXL text-to-image, seed {R.TARGETS[hero]['seed']}, 1024 px. This picture is what the mosaic must look like from afar.",
-               ("target image", "", ""), (None, "intro"), notes=[R.TARGETS[hero]["prompt"][:150] + "…"], highlight=False), 3 * FPS)
+               f"SDXL text-to-image, seed {target_row['seed']}, 1024 px. This picture is what the mosaic must look like from afar.",
+               ("target image", "", ""), (None, "intro"), notes=[target_row["prompt"][:150] + "…"], highlight=False), 3 * FPS)
 
     # 2. Tiled latent canvas and per-tile starting points.
     base_lin_full, base_lin = B.linear(base)
@@ -212,7 +213,7 @@ def main(out, board, video):
     s2 = [base_lin, mosaic(base_dec), close_up(base_dec, slot)]
     caps2 = ("x_0: latent canvas, 16×16 tiles", "decoded start of every tile", "3×3 cells around the link")
     notes2 = ["The 128² target latent is upscaled bicubically to 2048², cut into 256 tiles of 128² (1024 px each),",
-              "and each tile keeps only a low-pass of its crop (bright contours kept). The link cell starts from the whole",
+              "and each tile keeps only a 2×2-block low-pass of its crop. The link cell starts from the whole",
               f"{tname} target latent instead (row {r_link + 1}, column {c_link + 1}, yellow box)."]
     emit(frame(s2, "2 · Upscale the target latent and cut it into 256 tiles",
                "Each tile is its own 1024 px SDXL canvas; only its colour layout comes from the target.", caps2,
@@ -235,11 +236,7 @@ def main(out, board, video):
                ("x_t: noisy latent canvas", "signal being buried (x_0)", "close-up of x_t"), (836, "noise")), FPS)
 
     # 4. Per-tile denoising, 12 DDIM updates.
-    prompts = {}
-    for i in zoom_cells(slot)[2]:
-        if i != slot:
-            prompts[i] = R.tile_spec(tile_hero, i, R.cell(target, i))[1]
-    example = [p for p in prompts.values()][:2]
+    example = [R.TILE_PROMPT[tile_hero][:95], f"negative: {R.TILE_NEGATIVE[:85]}"]
     states = []
     for k, u in enumerate(updates, start=1):
         x0 = {i: u[f"x0_{i:03d}"] for i in range(256)}
@@ -260,7 +257,7 @@ def main(out, board, video):
         guide = f"target guidance {R.LATE[k - 1]:.2f}" if (k - 1) in R.LATE else "no target guidance"
         sync = f"link sync: low {R.SYNC_LOW[k - 1]:.2f}, detail {R.SYNC_FULL[k - 1]:.2f}"
         sub = f"update {k}/12 · CFG {cfg} · {guide} · each of the 256 tiles is denoised on its own with a {tname} prompt"
-        notes = [f"e.g. \"{example[0]}\"", f"e.g. \"{example[1]}\"",
+        notes = [f"every tile: \"{example[0]}…\"", f"{example[1]}…",
                  f"Link cell: synchronised every update with the decoded preview of the whole {tname} board."]
         title = f"4 · Denoise every tile as a {tname} picture"
         emit(frame(st, title, sub, caps4, (t, "denoise", sync), notes), int(1.1 * FPS))

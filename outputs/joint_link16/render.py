@@ -27,6 +27,19 @@ SIDE, FPS, HOLD_S, LEG_S = 1024, 30, 5.5, 4.5
 FADE = (.15, .75)          # fade window in log16 zoom progress (0: child fills frame, 1: child is one cell)
 
 
+def find_ffmpeg():
+    """FFmpeg with libx264: IMAGEIO_FFMPEG_EXE, the imageio-ffmpeg wheel, or ffmpeg on PATH."""
+    exe = os.environ.get("IMAGEIO_FFMPEG_EXE")
+    if not exe:
+        try:
+            import imageio_ffmpeg
+            exe = imageio_ffmpeg.get_ffmpeg_exe()
+        except ImportError:
+            exe = shutil.which("ffmpeg")
+    assert exe, "FFmpeg with libx264 is required: pip install imageio-ffmpeg (or set IMAGEIO_FFMPEG_EXE)"
+    return exe
+
+
 def xy(i, side):
     return i % R.GRID * side, i // R.GRID * side
 
@@ -187,8 +200,7 @@ def comparison(out, overviews, links, controls, boards, slots):
 def main(out):
     gen = R.read_json(out / "generation.json")
     slots = [b["slot"] for b in gen["boards"]]
-    ffmpeg = os.environ.get("IMAGEIO_FFMPEG_EXE") or shutil.which("ffmpeg")
-    assert ffmpeg, "FFmpeg with libx264 is required (set IMAGEIO_FFMPEG_EXE or put ffmpeg on PATH)"
+    ffmpeg = find_ffmpeg()
     boards, links, controls = decode_boards(out, gen)
     overviews = [b.reduce(16) for b in boards]
     sheet = Image.new("RGB", (5 * 288, 316), "#f5f4ef")

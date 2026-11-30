@@ -11,3 +11,4 @@ safetensors>=0.4,<1
 numpy>=1.24,<3
 pillow>=10,<13
 ftfy>=6.1,<7
+imageio-ffmpeg==0.6.0   # bundles FFmpeg 7.0.2 with libx264; the reference MP4 was encoded with it
