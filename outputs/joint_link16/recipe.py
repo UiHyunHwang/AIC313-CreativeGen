@@ -117,6 +117,21 @@ SETS = {
 SCENE_NEGATIVE = ("plain white background, white studio backdrop, isolated cutout, faded sticker, empty seamless "
                   "backdrop, floating figure, product shot")
 
+# Single-prompt variant (generate.py --tiles single): every ordinary tile of a board
+# uses its tile hero's one sentence below and one shared negative. No cell is treated
+# as background, so start latents and target guidance follow one rule for all cells.
+TILE_PROMPT = {
+    "spider_man": "Spider-Man in his red and blue suit, a cinematic still, directional light and deep shadows",
+    "iron_man": "Iron Man in red and gold armor, a cinematic still, directional light and deep shadows",
+    "captain_america": "Captain America in his blue helmet with his shield, a cinematic still, "
+                       "directional light and deep shadows",
+    "hulk": "Marvel's Incredible Hulk, massive green muscles and short black hair, a cinematic still, "
+            "directional light and deep shadows",
+    "thor": "Marvel's Thor, long blond hair and a red cape, wielding Mjolnir, a cinematic still, "
+            "directional light and deep shadows",
+}
+TILE_NEGATIVE = SCENE_NEGATIVE
+
 # Seeds of the per-tile noise. Ordinary tile i of board j: TILE_SEED + 1000*j + i.
 # The link tile of board j (synchronised and control arm share it): LINK_SEED + j.
 TILE_SEED = 9600000

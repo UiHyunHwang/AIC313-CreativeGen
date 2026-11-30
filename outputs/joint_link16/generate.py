@@ -65,7 +65,7 @@ def synchronise(x0, y, low, full):
 
 
 @torch.inference_mode()
-def main(out, record_board=None):
+def main(out, record_board=None, tile_rule="varied"):
     _configure_determinism(True)
     torch.manual_seed(0)
     targets = R.read_json(out / "targets.json")["targets"]
@@ -97,9 +97,13 @@ def main(out, record_board=None):
         for i in range(256):
             if i == slots[j]:
                 continue
-            flat, p = R.tile_spec(tile_hero, i, R.cell(images[j], i))
+            if tile_rule == "single":   # one tile prompt per hero, no background/ordinary split
+                flat, p = False, R.TILE_PROMPT[tile_hero]
+                prompts[flat, p] = (p, R.TILE_NEGATIVE)
+            else:
+                flat, p = R.tile_spec(tile_hero, i, R.cell(images[j], i))
+                prompts[flat, p] = (p, R.SCENE_NEGATIVE if flat else "")
             specs[j, i] = (flat, p)
-            prompts[flat, p] = (p, R.SCENE_NEGATIVE if flat else "")
         child = R.TARGETS[tile_hero]
         prompts["link", j] = (child["prompt"], child["negative"])
     conditions = {key: encode_condition(pipe, *value) for key, value in prompts.items()}
@@ -234,7 +238,7 @@ def main(out, record_board=None):
         boards.append(dict(subject=R.HEROES[j], tile_subject=R.HEROES[j - 1], file=path.name, sha256=R.digest(path),
                            slot=slots[j], link_seed=links[j].seed, link_prompt=prompts["link", j][0], tiles=tiles))
     R.write_json(out / "generation.json", dict(
-        model=cfg.model_id, revision=cfg.revision, grid=R.GRID, updates=R.STEPS, start_timestep=int(tail.times[0]),
+        model=cfg.model_id, revision=cfg.revision, tile_rule=tile_rule, grid=R.GRID, updates=R.STEPS, start_timestep=int(tail.times[0]),
         sync_low=R.SYNC_LOW, sync_full=R.SYNC_FULL, preview_pool=R.PREVIEW_POOL, placement=placement, boards=boards,
         samples=dict(ordinary_tiles=len(ordinary), link_tiles=5, control_link_tiles=5, selection="none: one draw per cell"),
         log=log, peak_reserved_gib=torch.cuda.max_memory_reserved() / 2**30))
@@ -245,6 +249,8 @@ def main(out, record_board=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
+    parser.add_argument("--tiles", choices=("varied", "single"), default="varied",
+                        help="varied: pose/light/background rule (run, run_v2); single: one tile prompt per hero")
     parser.add_argument("--record-board", type=int, default=None, help="save every update of this board (0-4)")
     args = parser.parse_args()
-    main(args.out, args.record_board)
+    main(args.out, args.record_board, args.tiles)

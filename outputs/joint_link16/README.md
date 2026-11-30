@@ -108,3 +108,21 @@ bash outputs/joint_link16/run_new_targets.sh outputs/joint_link16/run_v2   # ~70
 | Thor ← Hulk | **10.4** | 30.2 | **12.5** | 36.0 | 30.3 / 32.6 / 32.9 |
 
 The latent gap between each link tile and its child preview fell from 0.83–1.26 to 0.13–0.15. `verify.py` passed. Film: `run_v2/joint_link_zoom_out.mp4` (sha256 `c220cb96…`). Limits: Iron Man is a small full-body figure, so it reads less well as a mosaic than the close-up faces. The Thor target has the lowest CLIP readability (0.49); the selection traded it for better links.
+
+## Single tile prompt (`run_v3`)
+
+Same targets, seeds, link placement and synchronisation as `run_v2`. Only the tile rule changes (`generate.py --tiles single`): every ordinary tile of a board uses one sentence per tile hero (`recipe.TILE_PROMPT`) and one shared negative (`recipe.TILE_NEGATIVE`). No cell is classified as background, so all cells also share one start-latent rule (2 × 2 colour blocks, bright areas kept) and one target-guidance rule. Each hero therefore has exactly two prompts: its target prompt (whole image, also used by the link tile that shows its board) and its tile prompt.
+
+```bash
+bash outputs/joint_link16/run_single_prompt.sh outputs/joint_link16/run_v3   # reuses run_v2 targets if copied in
+```
+
+| Board | far-view MAE vs target, 16 px (v2 → v3) | 64 px (v2 → v3) | link 64 px joint / control (v3) | seam joint / ordinary median (v3) |
+|---|---|---|---|---|
+| Spider-Man | 10.2 → **8.0** | 15.4 → **12.0** | 11.9 / 31.5 | 26.9 / 29.0 |
+| Iron Man | 5.1 → 6.0 | 12.9 → **10.6** | 5.9 / 26.8 | 36.6 / 30.6 |
+| Captain America | 3.8 → 6.3 | 10.7 → **9.9** | 10.9 / 31.6 | 27.4 / 26.6 |
+| Hulk | 6.1 → **5.5** | 12.2 → **10.0** | 8.2 / 20.0 | 24.9 / 27.9 |
+| Thor | 5.4 → 5.6 | 11.3 → **10.5** | 11.7 / 28.5 | 23.1 / 35.2 |
+
+Far-view MAE compares each board overview with its target after both are reduced to 16 × 16 or 64 × 64 px. At 64 px all five boards are closer to their targets than in `run_v2`; at 16 px three of five are slightly further. Link synchronisation is unaffected (final latent gap 0.13–0.15). In the former background cells the tiles lose their stone halls and become figures on soft, nearly plain grey grounds ([spider_background_v2_vs_v3.jpg](run_v3/spider_background_v2_vs_v3.jpg), left `run_v2`, right `run_v3`). `verify.py` passed.
