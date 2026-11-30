@@ -139,3 +139,32 @@ bash outputs/joint_link16/run_spider_scene.sh outputs/joint_link16/run_v3 output
 - Link positions: Spider ← Thor moves from row 15 col 4 to row 14 col 13; Iron ← Spider moves from row 16 col 16 to row 2 col 1. The other three links do not move.
 - Spider-Man board far-view MAE vs target: 16 px 8.0 → 4.9, 64 px 12.0 → 10.4. Link vs child at 64 px: Spider ← Thor 11.9 (control 31.5), Iron ← Spider 10.0 (control 30.6).
 - The former grey background cells now follow the skyline: Thor tiles in dusk, desert-orange and storm colours instead of figures on plain grey ([spider_target_board_detail.jpg](run_v4/spider_target_board_detail.jpg): target, board, detail). The board is busier, and the head reads less clearly than the `run_v3` close-up.
+
+## Rainbow flare fix (`flare_test.py`, `run_v5`)
+
+**Test.** `flare_test.py` re-samples 64 ordinary tiles of `run_v4` (Spider-Man and Captain America boards; the 16 brightest target cells and 16 fixed random cells of each) with sampler variants. Its baseline reproduces the `run_v4` tiles byte for byte. The flare measure is the fraction of saturated bright green/violet pixels (HSV s > .5, v > .5, hue 70–170° or 260–330°), colours absent from both boards' palettes.
+
+| Variant (64 tiles) | neon | tiles > 3 % neon | colour error, bright cells (mae1) |
+|---|---|---|---|
+| baseline | 0.67 % | 6 | 6.7 |
+| CFG 5.0 / 4.0 | 0.63 % | 5 | 5.6 |
+| guidance rescale 0.7 | 0.66 % | 6 | 6.7 |
+| late guidance × 0.5 | 0.29 % | 3 | 11.3 |
+| no raw latent at start only | 0.51 % | 3 | 7.8 |
+| no fine pull in guidance only | 0.24 % | 2 | 8.0 |
+| neither (no mask) | 0.16 % | 1 | 9.9 |
+| **neither + coarse pull × (1 + brightness)** | **0.23 %** | **1** | **7.3** |
+
+The flares come from the bright-area mask, which kept the bicubically upscaled target latent unchanged at the start and pulled it at fine (16 × 16) scale during guidance. An upscaled latent is not a natural SDXL latent and decodes to neon glows. CFG and guidance rescale do not change them. The fix (`generate.py --bright coarse`, `recipe.BRIGHT_GAIN = 1`) removes both uses of the raw latent and doubles the coarse 4 × 4 pull in bright areas to keep them bright. Sheets: [round 1](flare_test/worst_tiles.jpg), [round 2](flare_test2/round2_tiles.jpg).
+
+**Full run.** `run_v5` = `run_v4` + the fix (`run_flare_fix.sh`). Board-wide neon fraction on the 4,096 px boards:
+
+| Board | run_v4 | run_v5 | far-view MAE 16 / 64 px (v4 → v5) |
+|---|---|---|---|
+| Spider-Man | 0.57 % | **0.23 %** | 4.9 / 10.4 → 4.9 / 10.5 |
+| Iron Man | 0.69 % | **0.48 %** | 6.0 / 10.6 → 5.9 / 10.6 |
+| Captain America | 0.22 % | **0.09 %** | 6.3 / 9.9 → 6.4 / 10.0 |
+| Hulk | 2.31 % | 2.15 % | 5.5 / 10.0 → 5.5 / 10.0 |
+| Thor | 1.07 % | **0.60 %** | 5.6 / 10.5 → 5.5 / 10.6 |
+
+The Hulk figure is dominated by the legitimate green of the Hulk target, so the measure does not apply there. Far-view colour, link placement and link accuracy are unchanged (link vs child at 64 px within 0.2). Some flares remain (lightning, lens glows the prompt invites). `verify.py` passed. Detail: [captain_detail_v4_vs_v5.jpg](run_v5/captain_detail_v4_vs_v5.jpg) (top `run_v4`, bottom `run_v5`).

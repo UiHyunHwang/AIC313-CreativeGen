@@ -65,7 +65,7 @@ def synchronise(x0, y, low, full):
 
 
 @torch.inference_mode()
-def main(out, record_board=None, tile_rule="varied"):
+def main(out, record_board=None, tile_rule="varied", bright="mask"):
     _configure_determinism(True)
     torch.manual_seed(0)
     targets = R.read_json(out / "targets.json")["targets"]
@@ -130,6 +130,9 @@ def main(out, record_board=None, tile_rule="varied"):
             ref = R.cell(images[j], i)
             clean = canvas[..., r * 128:(r + 1) * 128, c * 128:(c + 1) * 128].contiguous()
             mask = R.weight(ref).cuda()
+            highlight = None
+            if bright == "coarse":   # flare fix: no raw upscaled latent in bright areas (see flare_test.py)
+                highlight, mask = mask, torch.zeros_like(mask)
             if flat:
                 _, contrast, _ = R.properties(ref)
                 mask = mask * min(1., max(0., (contrast - .035) / .12))
@@ -141,6 +144,7 @@ def main(out, record_board=None, tile_rule="varied"):
             entries.append(Entry(j, i, "tile", specs[j, i], seed, pipe.scheduler.add_noise(base.to(clean.dtype), eps, t0),
                                  clean, mask, flat))
             entries[-1].base, entries[-1].eps = base.to(clean.dtype), eps
+            entries[-1].highlight = highlight
     ordinary = [e for e in entries if e.kind == "tile"]
     links = {e.board: e for e in entries if e.kind == "link"}
     controls = [e for e in entries if e.kind == "control"]
@@ -185,6 +189,8 @@ def main(out, record_board=None, tile_rule="varied"):
             if k in R.LATE:
                 delta = e.clean.float() - x0.float()
                 shift = torch.lerp(R.lowpass(delta, 1 if e.flat else 4), 1.5 * R.lowpass(delta, 16), e.mask)
+                if e.highlight is not None:   # coarse pull, stronger in bright areas
+                    shift = shift * (1 + R.BRIGHT_GAIN * e.highlight)
                 z_next = (z_next.float() + float(previous) ** .5 * R.LATE[k] * shift).to(e.z.dtype)
             e.x0, e.z = x0.half(), z_next
             if (n + 1) % 255 == 0:
@@ -238,7 +244,7 @@ def main(out, record_board=None, tile_rule="varied"):
         boards.append(dict(subject=R.HEROES[j], tile_subject=R.HEROES[j - 1], file=path.name, sha256=R.digest(path),
                            slot=slots[j], link_seed=links[j].seed, link_prompt=prompts["link", j][0], tiles=tiles))
     R.write_json(out / "generation.json", dict(
-        model=cfg.model_id, revision=cfg.revision, tile_rule=tile_rule, grid=R.GRID, updates=R.STEPS, start_timestep=int(tail.times[0]),
+        model=cfg.model_id, revision=cfg.revision, tile_rule=tile_rule, bright_rule=bright, grid=R.GRID, updates=R.STEPS, start_timestep=int(tail.times[0]),
         sync_low=R.SYNC_LOW, sync_full=R.SYNC_FULL, preview_pool=R.PREVIEW_POOL, placement=placement, boards=boards,
         samples=dict(ordinary_tiles=len(ordinary), link_tiles=5, control_link_tiles=5, selection="none: one draw per cell"),
         log=log, peak_reserved_gib=torch.cuda.max_memory_reserved() / 2**30))
@@ -251,6 +257,9 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--tiles", choices=("varied", "single"), default="varied",
                         help="varied: pose/light/background rule (run, run_v2); single: one tile prompt per hero")
+    parser.add_argument("--bright", choices=("mask", "coarse"), default="mask",
+                        help="mask: keep the upscaled target latent in bright areas (run..run_v4); "
+                             "coarse: flare fix, coarse guidance with BRIGHT_GAIN instead")
     parser.add_argument("--record-board", type=int, default=None, help="save every update of this board (0-4)")
     args = parser.parse_args()
-    main(args.out, args.record_board, args.tiles)
+    main(args.out, args.record_board, args.tiles, args.bright)

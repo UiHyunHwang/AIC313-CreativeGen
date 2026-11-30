@@ -152,6 +152,10 @@ LINK_SEED = 9609000
 # Sampler, identical to the outward_captain_hulk_thor16 tile sampler.
 CFG_EARLY, CFG_LATE, CFG_SWITCH = 6.5, 5.0, 5
 LATE = {5: .17, 6: .22, 7: .25, 8: .22, 9: .15}
+# Flare fix (generate.py --bright coarse, chosen in flare_test.py round 2): bright target
+# areas no longer keep the raw upscaled latent at the start or get the fine 16 x 16 pull;
+# the coarse pull there is multiplied by 1 + BRIGHT_GAIN * brightness weight instead.
+BRIGHT_GAIN = 1.0
 
 # Link synchronisation. At update k the link tile's clean prediction x0 is pulled
 # toward y, the encoded preview of the child board's current clean predictions:
