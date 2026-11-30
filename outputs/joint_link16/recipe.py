@@ -49,7 +49,8 @@ TARGETS = {
         prompt="Iron Man in three-quarter view, helmet and massive red armored shoulders filling the frame, burgundy "
                "faceplate with a hint of aged copper, icy white eyes and blue steel reflections in a dark city alley.",
         expected_latent_sha256="003c5fd497483f158cd4edd6ec4654ad1a14359e9f4de4f14aacbf3d2bf4df7e",
-        history=dict(candidates=10, rule="4 earlier draws (seeds 9108200-9108203) were superseded; then 6 draws "
+        history=dict(candidates=10, rule="4 earlier draws (seeds 9108200-9108203, visual shortlist 0 and 3) were "
+                     "superseded; then 6 draws "
                      "(seeds 9413000-9413005, 3 prompts x 2) ranked by an automatic palette/link colour cost, "
                      "lowest cost kept")),
     "captain_america": dict(
@@ -57,8 +58,9 @@ TARGETS = {
         prompt="A centered close portrait of Captain America wearing his dark blue A helmet, his face in warm copper "
                "light with a broad crimson shield and charcoal steel background.",
         expected_latent_sha256="af169146b9107e84afe211bffd13d0b2de931bcf84e62054fbbebce81dfeec25",
-        history=dict(candidates=4, rule="4 draws (seeds 9108210-9108213, 2 prompts x 2) ranked by an automatic "
-                     "palette/link colour cost, lowest cost kept")),
+        history=dict(candidates=4, rule="4 draws (seeds 9108210-9108213, 2 prompts x 2); a visual shortlist of draws 2 "
+                     "and 3 (large readable helmet) was made by eye, then the lower automatic palette/link colour "
+                     "cost was kept")),
     "hulk": dict(
         seed=9363100, steps=24, negative=HULK_THOR_NEG,
         prompt="A close cinematic head-and-shoulders portrait of Marvel's Incredible Hulk, a massive olive-green face, "
