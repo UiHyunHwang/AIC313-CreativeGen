@@ -61,7 +61,9 @@ Known limits: at full 1,024 px the joint tile is softer than the child overview 
 - Podell et al., *SDXL*, ICLR 2024; checkpoint `stabilityai/stable-diffusion-xl-base-1.0`.
 - Song et al., *Denoising Diffusion Implicit Models*, ICLR 2021.
 - Meng et al., *SDEdit*, ICLR 2022 (noising a guide latent before denoising).
-- PhotoQuilt, arXiv:2606.30968, <https://github.com/KooroshRH/PhotoQuilt> (base code).
+- Roohi, Rajabi, Fleet and Taati, *PhotoQuilt: Training-Free Arbitrary-Resolution Photomosaics via Bootstrapped Tiled Denoising*, arXiv:2606.30968, <https://github.com/KooroshRH/PhotoQuilt> (base code).
+- Radford et al., *Learning Transferable Visual Models From Natural Language Supervision* (CLIP), ICML 2021; checkpoint `openai/clip-vit-base-patch32` at revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`. Used only as a non-generative scorer of target readability in `select_targets.py` (`run_v2` to `run_v5`) and in the Spider-Man prompt check for `run_v4`.
+- Lin et al., *Common Diffusion Noise Schedules and Sample Steps Are Flawed*, WACV 2024 (guidance rescale; tested in `flare_test.py`, not used in any output).
 - Kim et al., *SyncTweedies*, NeurIPS 2024 (synchronising Tweedie estimates across views).
 - Wang et al., *Generative Powers of Ten*, CVPR 2024 (multi-scale zoom consistency).
 - Coding assistance: Claude Code. Disclose in the write-up as AI assistance for code.
@@ -148,7 +150,7 @@ bash outputs/joint_link16/run_spider_scene.sh outputs/joint_link16/run_v3 output
 |---|---|---|---|
 | baseline | 0.67 % | 6 | 6.7 |
 | CFG 5.0 / 4.0 | 0.63 % | 5 | 5.6 |
-| guidance rescale 0.7 | 0.66 % | 6 | 6.7 |
+| guidance rescale 0.7 (Lin et al., 2024) | 0.66 % | 6 | 6.7 |
 | late guidance × 0.5 | 0.29 % | 3 | 11.3 |
 | no raw latent at start only | 0.51 % | 3 | 7.8 |
 | no fine pull in guidance only | 0.24 % | 2 | 8.0 |
