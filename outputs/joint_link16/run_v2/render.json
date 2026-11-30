@@ -1,0 +1,176 @@
+{
+  "links": [
+    {
+      "parent": "spider_man",
+      "child": "thor",
+      "row": 15,
+      "column": 4,
+      "link_vs_child_mae": {
+        "64px": 11.486572265625,
+        "256px": 14.125534057617188,
+        "1024px": 18.244497299194336
+      },
+      "control_vs_child_mae": {
+        "64px": 32.13712692260742,
+        "256px": 38.22491455078125,
+        "1024px": 41.77486801147461
+      },
+      "seam": {
+        "joint": 26.85677146911621,
+        "control": 30.241535186767578,
+        "paste": 27.557292938232422,
+        "ordinary_cells_median": 33.068359375
+      }
+    },
+    {
+      "parent": "iron_man",
+      "child": "spider_man",
+      "row": 16,
+      "column": 16,
+      "link_vs_child_mae": {
+        "64px": 5.865234375,
+        "256px": 9.415644645690918,
+        "1024px": 13.9797945022583
+      },
+      "control_vs_child_mae": {
+        "64px": 29.75472068786621,
+        "256px": 37.63530349731445,
+        "1024px": 41.83486557006836
+      },
+      "seam": {
+        "joint": 20.5859375,
+        "control": 30.48567771911621,
+        "paste": 20.25,
+        "ordinary_cells_median": 32.69596481323242
+      }
+    },
+    {
+      "parent": "captain_america",
+      "child": "iron_man",
+      "row": 1,
+      "column": 10,
+      "link_vs_child_mae": {
+        "64px": 9.738362312316895,
+        "256px": 12.263590812683105,
+        "1024px": 16.335073471069336
+      },
+      "control_vs_child_mae": {
+        "64px": 32.17521286010742,
+        "256px": 38.651947021484375,
+        "1024px": 42.70573043823242
+      },
+      "seam": {
+        "joint": 29.90885353088379,
+        "control": 30.55381965637207,
+        "paste": 30.05989646911621,
+        "ordinary_cells_median": 28.573566436767578
+      }
+    },
+    {
+      "parent": "hulk",
+      "child": "captain_america",
+      "row": 4,
+      "column": 2,
+      "link_vs_child_mae": {
+        "64px": 7.693766117095947,
+        "256px": 9.924906730651855,
+        "1024px": 13.861481666564941
+      },
+      "control_vs_child_mae": {
+        "64px": 21.78206443786621,
+        "256px": 27.845809936523438,
+        "1024px": 31.052343368530273
+      },
+      "seam": {
+        "joint": 34.78776168823242,
+        "control": 39.07877731323242,
+        "paste": 33.682945251464844,
+        "ordinary_cells_median": 30.139972686767578
+      }
+    },
+    {
+      "parent": "thor",
+      "child": "hulk",
+      "row": 16,
+      "column": 1,
+      "link_vs_child_mae": {
+        "64px": 10.381591796875,
+        "256px": 12.522212028503418,
+        "1024px": 16.07907485961914
+      },
+      "control_vs_child_mae": {
+        "64px": 30.15926170349121,
+        "256px": 35.97267532348633,
+        "1024px": 39.18315887451172
+      },
+      "seam": {
+        "joint": 30.274738311767578,
+        "control": 35.68619918823242,
+        "paste": 32.571617126464844,
+        "ordinary_cells_median": 32.86653518676758
+      }
+    }
+  ],
+  "video": {
+    "file": "joint_link_zoom_out.mp4",
+    "sha256": "c220cb9619311d3c71e4970200c0c7de45c69b81e2a3116a13daf02dfad811a1",
+    "side": 1024,
+    "fps": 30,
+    "hold_s": 5.5,
+    "leg_s": 4.5,
+    "fade": [
+      0.15,
+      0.75
+    ],
+    "duration_s": 50.0,
+    "legs": [
+      {
+        "inner": "spider_man",
+        "outer": "iron_man",
+        "start_vs_hold_mae": 0.0,
+        "end_vs_hold_mae": 0.0,
+        "first_full_fade": 39,
+        "last_child_visible": 85
+      },
+      {
+        "inner": "iron_man",
+        "outer": "captain_america",
+        "start_vs_hold_mae": 0.0,
+        "end_vs_hold_mae": 0.0,
+        "first_full_fade": 39,
+        "last_child_visible": 85
+      },
+      {
+        "inner": "captain_america",
+        "outer": "hulk",
+        "start_vs_hold_mae": 0.0,
+        "end_vs_hold_mae": 0.0,
+        "first_full_fade": 39,
+        "last_child_visible": 85
+      },
+      {
+        "inner": "hulk",
+        "outer": "thor",
+        "start_vs_hold_mae": 0.0,
+        "end_vs_hold_mae": 0.0,
+        "first_full_fade": 39,
+        "last_child_visible": 85
+      },
+      {
+        "inner": "thor",
+        "outer": "spider_man",
+        "start_vs_hold_mae": 0.0,
+        "end_vs_hold_mae": 0.0,
+        "first_full_fade": 39,
+        "last_child_visible": 85
+      }
+    ]
+  },
+  "overview_sha256": {
+    "spider_man": "cdf18cbd754cf79d2281878c8b8d32a31c6c1d4eb48920c8db192358f496c4d6",
+    "iron_man": "52237b6db7591cf1372d380e32a408d55b25433b01d7a9c6d134a4f0d27ac54a",
+    "captain_america": "c39020f234147fbab68ca0ec9e5e6d9e2dfae10ba95aeac0b59048324910a765",
+    "hulk": "6b963389247a2ee3edc2956f76de726083244a0bfbe21c08d7ddc98be8691dd5",
+    "thor": "3dbb2e8af956697a6b5c252b6fdbc95c95c6d88e6a92114ee18acbec09624169"
+  }
+}

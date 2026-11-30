@@ -9,7 +9,10 @@ def main(out):
     targets = R.read_json(out / "targets.json")["targets"]
     for t in targets:
         latent = (out / t["png"]).with_suffix(".safetensors")
-        assert R.digest(latent) == t["latent_sha256"] == R.TARGETS[t["hero"]]["expected_latent_sha256"], t["hero"]
+        assert R.digest(latent) == t["latent_sha256"], t["hero"]
+        fixed = R.TARGETS[t["hero"]]
+        if t["seed"] == fixed["seed"]:      # the original targets must also match their recorded latents
+            assert t["latent_sha256"] == fixed["expected_latent_sha256"], t["hero"]
     gen = R.read_json(out / "generation.json")
     for b in gen["boards"]:
         assert R.digest(out / b["file"]) == b["sha256"], b["file"]
@@ -22,7 +25,7 @@ def main(out):
         assert leg["start_vs_hold_mae"] == 0 and leg["end_vs_hold_mae"] == 0, leg
     for link in report["links"]:
         assert link["link_vs_child_mae"]["256px"] < link["control_vs_child_mae"]["256px"], link
-    print("verified: targets bit-exact, 5 boards, video, overviews, seamless leg boundaries, links closer than control")
+    print("verified: targets, 5 boards, video, overviews, seamless leg boundaries, links closer than control")
 
 
 if __name__ == "__main__":

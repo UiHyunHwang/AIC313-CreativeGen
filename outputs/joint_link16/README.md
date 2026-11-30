@@ -78,3 +78,33 @@ python -m outputs.joint_link16.visualize outputs/joint_link16/replay --board 4  
 ```
 
 The recorded replay reproduced all five board files of `run/` byte for byte.
+
+## Second artwork with new targets (`run_v2`)
+
+Same prompts, sampler and code; only the five target seeds are new. `select_targets.py` draws 6 pre-registered seeds per hero (`9700000 + 1000·j + n`, n = 0…5, 30 samples in total) and scores all 6⁵ = 7,776 combinations jointly:
+
+total = Σ (best link cost of each of the 5 links) + 0.05 · Σ (1 − CLIP readability)
+
+CLIP readability is the probability (`openai/clip-vit-base-patch32`, five hero labels) that the target reduced to its 16 × 16 cell colours shows the intended hero. The lowest total is used, with no manual step. All candidates, scores and the full link matrix are in `run_v2/targets.json`. The candidate sheet is `run_v2/target_candidates.jpg`.
+
+```bash
+bash outputs/joint_link16/run_new_targets.sh outputs/joint_link16/run_v2   # ~70 min
+```
+
+| Hero | Seed | CLIP 16×16 |
+|---|---|---|
+| Spider-Man | 9700000 | 0.95 |
+| Iron Man | 9701004 | 0.77 |
+| Captain America | 9702000 | 0.97 |
+| Hulk | 9703005 | 0.95 |
+| Thor | 9704003 | 0.49 |
+
+| Link (parent ← child) | joint 64 px | control 64 px | joint 256 px | control 256 px | seam joint / paste / ordinary median |
+|---|---|---|---|---|---|
+| Spider-Man ← Thor | **11.5** | 32.1 | **14.1** | 38.2 | 26.9 / 27.6 / 33.1 |
+| Iron Man ← Spider-Man | **5.9** | 29.8 | **9.4** | 37.6 | 20.6 / 20.3 / 32.7 |
+| Captain America ← Iron Man | **9.7** | 32.2 | **12.3** | 38.7 | 29.9 / 30.1 / 28.6 |
+| Hulk ← Captain America | **7.7** | 21.8 | **9.9** | 27.8 | 34.8 / 33.7 / 30.1 |
+| Thor ← Hulk | **10.4** | 30.2 | **12.5** | 36.0 | 30.3 / 32.6 / 32.9 |
+
+The latent gap between each link tile and its child preview fell from 0.83–1.26 to 0.13–0.15. `verify.py` passed. Film: `run_v2/joint_link_zoom_out.mp4` (sha256 `c220cb96…`). Limits: Iron Man is a small full-body figure, so it reads less well as a mosaic than the close-up faces. The Thor target has the lowest CLIP readability (0.49); the selection traded it for better links.
