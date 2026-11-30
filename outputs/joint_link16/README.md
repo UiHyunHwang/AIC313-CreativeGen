@@ -126,3 +126,16 @@ bash outputs/joint_link16/run_single_prompt.sh outputs/joint_link16/run_v3   # r
 | Thor | 5.4 → 5.6 | 11.3 → **10.5** | 11.7 / 28.5 | 23.1 / 35.2 |
 
 Far-view MAE compares each board overview with its target after both are reduced to 16 × 16 or 64 × 64 px. At 64 px all five boards are closer to their targets than in `run_v2`; at 16 px three of five are slightly further. Link synchronisation is unaffected (final latent gap 0.13–0.15). In the former background cells the tiles lose their stone halls and become figures on soft, nearly plain grey grounds ([spider_background_v2_vs_v3.jpg](run_v3/spider_background_v2_vs_v3.jpg), left `run_v2`, right `run_v3`). `verify.py` passed.
+
+## Spider-Man target with a scene (`run_v4`)
+
+`run_v3` with one change: the Spider-Man target is redrawn at the same seed (9700000) from a prompt that names a background (`recipe.TARGET_VARIANTS["spider_man_scene"]`, applied by `swap_target.py`). Two prompts were drawn. The first only replaced "against a charcoal background" with a night skyline and turned into a small full-body figure (CLIP 16 × 16 readability 0.21), so it was rejected. The second asks for a close head-and-shoulders portrait with the skyline behind (0.68; the `run_v3` target scored 0.95). Both draws are recorded in `targets.json`.
+
+```bash
+bash outputs/joint_link16/run_spider_scene.sh outputs/joint_link16/run_v3 outputs/joint_link16/run_v4
+```
+
+- The Spider-Man board is resampled: 0 of its 254 shared ordinary tiles are identical to `run_v3`. The ordinary tiles of the other four boards are byte-identical to `run_v3` (254–255 per board), which confirms that ordinary tiles depend only on their own target. All five link tiles change, because the links form one synchronised cycle.
+- Link positions: Spider ← Thor moves from row 15 col 4 to row 14 col 13; Iron ← Spider moves from row 16 col 16 to row 2 col 1. The other three links do not move.
+- Spider-Man board far-view MAE vs target: 16 px 8.0 → 4.9, 64 px 12.0 → 10.4. Link vs child at 64 px: Spider ← Thor 11.9 (control 31.5), Iron ← Spider 10.0 (control 30.6).
+- The former grey background cells now follow the skyline: Thor tiles in dusk, desert-orange and storm colours instead of figures on plain grey ([spider_target_board_detail.jpg](run_v4/spider_target_board_detail.jpg): target, board, detail). The board is busier, and the head reads less clearly than the `run_v3` close-up.

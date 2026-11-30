@@ -132,6 +132,18 @@ TILE_PROMPT = {
 }
 TILE_NEGATIVE = SCENE_NEGATIVE
 
+# Target prompt variants used by swap_target.py (run_v4): the same portrait prompt with
+# a short scene in place of a plain backdrop. Seed and sampler stay as in the source run.
+TARGET_VARIANTS = {
+    "spider_man_scene": dict(
+        hero="spider_man", seed=9700000, steps=20, negative="", draws=2,
+        prompt="A close front-facing head-and-shoulders portrait of Spider-Man, his red webbed mask and two large "
+               "white eyes filling the frame, a night city skyline with distant window lights behind him.",
+        history="2 draws at seed 9700000. Draw 1 ('A centered front-facing portrait of Spider-Man, ... filling the "
+                "frame, against a night city skyline with dark rooftops and distant window lights.') became a small "
+                "full-body figure, CLIP 16x16 readability 0.21, and was rejected; draw 2 (this prompt) 0.68."),
+}
+
 # Seeds of the per-tile noise. Ordinary tile i of board j: TILE_SEED + 1000*j + i.
 # The link tile of board j (synchronised and control arm share it): LINK_SEED + j.
 TILE_SEED = 9600000
