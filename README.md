@@ -1,6 +1,6 @@
 # Recursive Photomosaic
 
-AIC
+26F KAIST AIC313 CreativeGen Project
 
 [![The complete Marvel zoom film. A single Spider-Man portrait recedes into Iron Man, and the zoom continues through five linked mosaics.](assets/marvel/film-preview.webp)](assets/marvel/recursive-photomosaic.mp4?raw=1)
 
