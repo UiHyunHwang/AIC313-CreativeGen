@@ -1,6 +1,6 @@
 # Recursive Photomosaic
 
-**Seungho Jang · Minjoon Kee · Uihyun Hwang** · AIC313 CreativeGen
+AIC
 
 [![The complete Marvel zoom film. A single Spider-Man portrait recedes into Iron Man, and the zoom continues through five linked mosaics.](assets/marvel/film-preview.webp)](assets/marvel/recursive-photomosaic.mp4?raw=1)
 
